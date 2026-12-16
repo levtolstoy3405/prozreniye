@@ -34,6 +34,8 @@ p { margin: 0; }
 .skip { position: absolute; left: -9999px; } .skip:focus { left: 16px; top: 16px; z-index: 99; background: #fff; padding: 8px 16px; }
 [id] { scroll-margin-top: 104px; }
 :focus-visible { outline: 3px solid var(--navy-700); outline-offset: 3px; border-radius: 6px; }
+/* на тёмно-синем фоне синяя обводка не видна — белая */
+.hero-frame :focus-visible, .services .box :focus-visible, .book .side :focus-visible, .phero .frame :focus-visible, .pricebox :focus-visible, .steps li.op :focus-visible { outline-color: #fff; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Кнопки: «пилюля», как на их сайте */

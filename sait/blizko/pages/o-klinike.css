@@ -6,3 +6,5 @@ a.card.docl:hover h3 { text-decoration: underline; }
 .kont .card h3 a:hover { text-decoration: underline; }
 .kmail a { color: var(--navy-700); }
 .docs-band .card.box { background: #fff; }
+/* светлое фото: затемняем и верх, чтобы крошки и начало заголовка читались */
+.phero .frame::after { background: linear-gradient(to top, rgba(8,37,105,.96) 0%, rgba(8,37,105,.86) 38%, rgba(8,37,105,.55) 64%, rgba(8,37,105,.45) 100%), linear-gradient(to right, rgba(8,37,105,.55), rgba(8,37,105,0) 60%); }
