@@ -7,8 +7,9 @@
 <title>Глазная клиника «Прозрение» в Махачкале</title>
 <meta name="description" content="Лазерная коррекция зрения, хирургия катаракты, диагностика и детская офтальмология в Махачкале">
 <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/logo-eye.png" type="image/png">
 <link rel="stylesheet" href="fonts/jost.css">
-<link rel="stylesheet" href="z.css?v=58c14af8">
+<link rel="stylesheet" href="z.css?v=06e188a1">
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -80,6 +81,7 @@
 
     <div class="hdr__act">
       <a class="hdr__tel" href="tel:+79896608788">+7 (989) 660-87-88</a>
+      <a class="hdr__call" href="tel:+79896608788" aria-label="Позвонить: +7 (989) 660-87-88"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" fill="currentColor"/></svg></a>
       <a class="pill pill--dark pill--hdr" href="#zapis">Записаться</a>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
     </div>
@@ -90,7 +92,7 @@
 
 <section class="hero shell" aria-roledescription="карусель" aria-label="Направления клиники" data-hero>
   <div class="hero__slide is-on" data-slide>
-    <img class="hero__bg" src="img/hero-lkz.jpg" alt="" style="--pos:72% 50%">
+    <picture><source media="(max-width: 720px)" srcset="img/surgery.jpg"><img class="hero__bg" src="img/hero-lkz.jpg" alt="" style="--pos:72% 50%;--pos-m:50% 70%"></picture>
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h1 class="hero__t">Лазерная коррекция зрения</h1>
@@ -99,7 +101,7 @@
     </div>
   </div>
   <div class="hero__slide" data-slide>
-    <img class="hero__bg" src="img/hero-cat.jpg" alt="" style="--pos:70% 50%" loading="lazy">
+    <img class="hero__bg" src="img/hero-cat.jpg" alt="" style="--pos:100% 50%;--pos-m:72% 50%" loading="lazy">
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h2 class="hero__t">Хирургия катаракты</h2>
@@ -108,7 +110,7 @@
     </div>
   </div>
   <div class="hero__slide" data-slide>
-    <img class="hero__bg" src="img/hero-diag.jpg" alt="" style="--pos:70% 50%" loading="lazy">
+    <img class="hero__bg" src="img/hero-diag.jpg" alt="" style="--pos:80% 50%;--pos-m:62% 50%" loading="lazy">
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h2 class="hero__t">Диагностика</h2>
@@ -117,7 +119,7 @@
     </div>
   </div>
   <div class="hero__slide" data-slide>
-    <img class="hero__bg" src="img/hero-kids.jpg" alt="" style="--pos:62% 50%" loading="lazy">
+    <img class="hero__bg" src="img/hero-kids.jpg" alt="" style="--pos:100% 40%;--pos-m:47% 50%" loading="lazy">
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h2 class="hero__t">Детская офтальмология</h2>
@@ -132,8 +134,8 @@
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track">
-    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
-    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
+    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
+    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
   </div>
 </div>
 
@@ -142,7 +144,7 @@
 </section>
 
 <section class="services shell" aria-labelledby="services-k">
-  <p class="kicker" id="services-k">[ Операции и лечение ]</p>
+  <h2 class="kicker" id="services-k">[ Операции и лечение ]</h2>
   <div class="services__grid">
     <a class="scard scard--wide" href="../blizko/lazernaya-korrekciya.html">
       <div class="scard__head">
@@ -152,7 +154,7 @@
         </div>
         <span class="rarr" aria-hidden="true"></span>
       </div>
-      <div class="scard__ph"><img src="img/laser-op.jpg" alt="Хирург проводит лазерную коррекцию зрения" loading="lazy" style="--pos:50% 40%"></div>
+      <div class="scard__ph"><img src="img/laser-op.jpg" alt="Хирург клиники у эксимерного лазера" loading="lazy" style="--pos:50% 40%"></div>
     </a>
     <a class="scard scard--wide" href="../blizko/katarakta.html">
       <div class="scard__head">
@@ -162,7 +164,7 @@
         </div>
         <span class="rarr" aria-hidden="true"></span>
       </div>
-      <div class="scard__ph"><img src="img/surgery.jpg" alt="Операция на глазу под микроскопом" loading="lazy" style="--pos:50% 55%"></div>
+      <div class="scard__ph scard__ph--device"><img src="img/eq-optikon.jpg" alt="Факоэмульсификатор OPTIKON для операций на катаракте" loading="lazy"></div>
     </a>
     <a class="scard" href="../blizko/diagnostika.html">
       <div class="scard__head">
@@ -221,7 +223,7 @@
 </section>
 
 <section class="team shell" aria-labelledby="team-k">
-  <p class="kicker kicker--left" id="team-k">[ Врачи клиники ]</p>
+  <h2 class="kicker kicker--left" id="team-k">[ Врачи клиники ]</h2>
   <div class="team__grid">
     <a class="tcard" href="../blizko/vrach-aliev.html">
       <div class="tcard__ph"><img src="img/aliev-big.png" alt="" loading="lazy"><span class="rarr rarr--sky" aria-hidden="true"></span></div>
@@ -248,7 +250,7 @@
 
 <section class="why shell" aria-labelledby="why-t">
   <div class="why__intro">
-    <p class="kicker kicker--left">[ О клинике ]</p>
+    <p class="kicker kicker--left" aria-hidden="true">[ О клинике ]</p>
     <h2 class="why__t" id="why-t">Почему пациенты выбирают «Прозрение»</h2>
     <p class="why__lead">Глазная клиника в центре Махачкалы — проспект Имама Шамиля, 18д.</p>
     <div class="why__btns">
@@ -297,7 +299,7 @@
 </section>
 
 <section class="reviews shell" aria-labelledby="reviews-k">
-  <p class="kicker kicker--left" id="reviews-k">[ Отзывы пациентов ]</p>
+  <h2 class="kicker kicker--left" id="reviews-k">[ Отзывы пациентов ]</h2>
   <div class="reviews__grid">
     <a class="rcard" href="https://youtu.be/NFfQ8legkF8" target="_blank" rel="noopener">
       <div class="rcard__ph">
@@ -420,6 +422,6 @@
   <span class="wa-float__t"><span class="wa-float__long">Написать в </span>WhatsApp</span>
 </a>
 
-<script src="z.js?v=58c14af8" defer></script>
+<script src="z.js?v=06e188a1" defer></script>
 </body>
 </html>

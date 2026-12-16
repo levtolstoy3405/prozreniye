@@ -3,7 +3,7 @@
 
 <section class="hero shell" aria-roledescription="карусель" aria-label="Направления клиники" data-hero>
   <div class="hero__slide is-on" data-slide>
-    <img class="hero__bg" src="img/hero-lkz.jpg" alt="" style="--pos:72% 50%">
+    <picture><source media="(max-width: 720px)" srcset="img/surgery.jpg"><img class="hero__bg" src="img/hero-lkz.jpg" alt="" style="--pos:72% 50%;--pos-m:50% 70%"></picture>
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h1 class="hero__t">Лазерная коррекция зрения</h1>
@@ -12,7 +12,7 @@
     </div>
   </div>
   <div class="hero__slide" data-slide>
-    <img class="hero__bg" src="img/hero-cat.jpg" alt="" style="--pos:70% 50%" loading="lazy">
+    <img class="hero__bg" src="img/hero-cat.jpg" alt="" style="--pos:100% 50%;--pos-m:72% 50%" loading="lazy">
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h2 class="hero__t">Хирургия катаракты</h2>
@@ -21,7 +21,7 @@
     </div>
   </div>
   <div class="hero__slide" data-slide>
-    <img class="hero__bg" src="img/hero-diag.jpg" alt="" style="--pos:70% 50%" loading="lazy">
+    <img class="hero__bg" src="img/hero-diag.jpg" alt="" style="--pos:80% 50%;--pos-m:62% 50%" loading="lazy">
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h2 class="hero__t">Диагностика</h2>
@@ -30,7 +30,7 @@
     </div>
   </div>
   <div class="hero__slide" data-slide>
-    <img class="hero__bg" src="img/hero-kids.jpg" alt="" style="--pos:62% 50%" loading="lazy">
+    <img class="hero__bg" src="img/hero-kids.jpg" alt="" style="--pos:100% 40%;--pos-m:47% 50%" loading="lazy">
     <div class="hero__shade"></div>
     <div class="hero__body">
       <h2 class="hero__t">Детская офтальмология</h2>
@@ -45,8 +45,8 @@
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track">
-    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
-    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
+    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
+    <span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span><span>PRO—ЗРЕНИЕ</span>
   </div>
 </div>
 
@@ -55,7 +55,7 @@
 </section>
 
 <section class="services shell" aria-labelledby="services-k">
-  <p class="kicker" id="services-k">[ Операции и лечение ]</p>
+  <h2 class="kicker" id="services-k">[ Операции и лечение ]</h2>
   <div class="services__grid">
     <a class="scard scard--wide" href="../blizko/lazernaya-korrekciya.html">
       <div class="scard__head">
@@ -65,7 +65,7 @@
         </div>
         <span class="rarr" aria-hidden="true"></span>
       </div>
-      <div class="scard__ph"><img src="img/laser-op.jpg" alt="Хирург проводит лазерную коррекцию зрения" loading="lazy" style="--pos:50% 40%"></div>
+      <div class="scard__ph"><img src="img/laser-op.jpg" alt="Хирург клиники у эксимерного лазера" loading="lazy" style="--pos:50% 40%"></div>
     </a>
     <a class="scard scard--wide" href="../blizko/katarakta.html">
       <div class="scard__head">
@@ -75,7 +75,7 @@
         </div>
         <span class="rarr" aria-hidden="true"></span>
       </div>
-      <div class="scard__ph"><img src="img/surgery.jpg" alt="Операция на глазу под микроскопом" loading="lazy" style="--pos:50% 55%"></div>
+      <div class="scard__ph scard__ph--device"><img src="img/eq-optikon.jpg" alt="Факоэмульсификатор OPTIKON для операций на катаракте" loading="lazy"></div>
     </a>
     <a class="scard" href="../blizko/diagnostika.html">
       <div class="scard__head">
@@ -134,7 +134,7 @@
 </section>
 
 <section class="team shell" aria-labelledby="team-k">
-  <p class="kicker kicker--left" id="team-k">[ Врачи клиники ]</p>
+  <h2 class="kicker kicker--left" id="team-k">[ Врачи клиники ]</h2>
   <div class="team__grid">
     <a class="tcard" href="../blizko/vrach-aliev.html">
       <div class="tcard__ph"><img src="img/aliev-big.png" alt="" loading="lazy"><span class="rarr rarr--sky" aria-hidden="true"></span></div>
@@ -161,7 +161,7 @@
 
 <section class="why shell" aria-labelledby="why-t">
   <div class="why__intro">
-    <p class="kicker kicker--left">[ О клинике ]</p>
+    <p class="kicker kicker--left" aria-hidden="true">[ О клинике ]</p>
     <h2 class="why__t" id="why-t">Почему пациенты выбирают «Прозрение»</h2>
     <p class="why__lead">Глазная клиника в центре Махачкалы — проспект Имама Шамиля, 18д.</p>
     <div class="why__btns">
@@ -210,7 +210,7 @@
 </section>
 
 <section class="reviews shell" aria-labelledby="reviews-k">
-  <p class="kicker kicker--left" id="reviews-k">[ Отзывы пациентов ]</p>
+  <h2 class="kicker kicker--left" id="reviews-k">[ Отзывы пациентов ]</h2>
   <div class="reviews__grid">
     <a class="rcard" href="https://youtu.be/NFfQ8legkF8" target="_blank" rel="noopener">
       <div class="rcard__ph">

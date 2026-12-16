@@ -16,6 +16,7 @@
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     nav.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
   };
   burger && burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   nav && nav.addEventListener('click', (e) => { if (e.target.closest('a') && !desktop.matches) setMenu(false); });
@@ -26,14 +27,21 @@
   const mega = document.querySelector('[data-mega]');
   if (mega) {
     const trig = mega.querySelector('[data-mega-trigger]');
-    let t;
-    const open = () => { if (!desktop.matches) return; clearTimeout(t); mega.classList.add('is-open'); trig.setAttribute('aria-expanded', 'true'); };
+    let t, suppress = false;
+    const open = () => { if (!desktop.matches || suppress) return; clearTimeout(t); mega.classList.add('is-open'); trig.setAttribute('aria-expanded', 'true'); };
     const close = (now) => { clearTimeout(t); const f = () => { mega.classList.remove('is-open'); trig.setAttribute('aria-expanded', 'false'); }; now ? f() : (t = setTimeout(f, 260)); };
     mega.addEventListener('mouseenter', open);
     mega.addEventListener('mouseleave', () => close());
     mega.addEventListener('focusin', open);
     mega.addEventListener('focusout', (e) => { if (!mega.contains(e.relatedTarget)) close(true); });
-    mega.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(true); trig.focus(); } });
+    mega.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { close(true); suppress = true; trig.focus(); suppress = false; }
+    });
+    // сенсорный экран шире 1100: первое касание открывает меню, второе — переходит
+    trig.addEventListener('click', (e) => {
+      if (desktop.matches && matchMedia('(hover: none)').matches && !mega.classList.contains('is-open')) { e.preventDefault(); open(); }
+    });
+    document.addEventListener('touchstart', (e) => { if (!mega.contains(e.target)) close(true); }, { passive: true });
     const cats = mega.querySelectorAll('[data-cat]');
     const subs = mega.querySelectorAll('[data-sub]');
     const pick = (c) => {
@@ -41,6 +49,22 @@
       subs.forEach((s) => s.classList.toggle('is-on', s.dataset.sub === c.dataset.cat));
     };
     cats.forEach((c) => { c.addEventListener('mouseenter', () => pick(c)); c.addEventListener('focus', () => pick(c)); });
+    // клавиатура: Tab с категории ведёт в её подпункты, с последнего подпункта — к следующей категории
+    const catList = [...cats];
+    mega.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const cat = e.target.closest('[data-cat]');
+      const sub = e.target.closest('[data-sub]');
+      if (cat && !e.shiftKey) {
+        const first = mega.querySelector(`[data-sub="${cat.dataset.cat}"] a`);
+        if (first) { e.preventDefault(); first.focus(); }
+      } else if (sub) {
+        const links = [...sub.querySelectorAll('a')];
+        const k = catList.findIndex((x) => x.dataset.cat === sub.dataset.sub);
+        if (!e.shiftKey && e.target === links[links.length - 1] && catList[k + 1]) { e.preventDefault(); catList[k + 1].focus(); }
+        if (e.shiftKey && e.target === links[0]) { e.preventDefault(); catList[k].focus(); }
+      }
+    });
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
 
@@ -76,9 +100,9 @@
     const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(tick, 6000); };
     hero.querySelector('[data-prev]').addEventListener('click', () => { go(i - 1); restart(); });
     hero.querySelector('[data-next]').addEventListener('click', () => { go(i + 1); restart(); });
-    hero.addEventListener('mouseenter', () => (paused = true));
-    hero.addEventListener('mouseleave', () => (paused = false));
-    hero.addEventListener('focusin', () => (paused = true));
+    hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
+    hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') paused = false; });
+    hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) paused = true; });
     hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) paused = false; });
     let x0 = null;
     hero.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
@@ -108,6 +132,13 @@
     els.forEach((el) => io.observe(el));
   }
 
+  /* ---------- плавающая WhatsApp: появляется после первого экрана ---------- */
+  const wa = document.querySelector('.wa-float');
+  if (wa) {
+    const upd = () => wa.classList.toggle('is-shown', scrollY > innerHeight * 0.8);
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+
   /* ---------- демо-форма: проверяет телефон, ничего не отправляет ---------- */
   document.querySelectorAll('[data-demo-form]').forEach((f) => {
     const tel = f.querySelector('[name="tel"]');
@@ -116,7 +147,7 @@
       e.preventDefault();
       const digits = tel.value.replace(/\D/g, '');
       st.classList.remove('is-err', 'is-ok');
-      if (digits.length < 10) {
+      if (digits.length < 10 || digits.length > 12 || /^(\d)\1+$/.test(digits)) {
         tel.setAttribute('aria-invalid', 'true');
         st.classList.add('is-err');
         st.textContent = 'Введите номер телефона полностью, например +7 989 660-87-88';
