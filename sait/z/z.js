@@ -178,3 +178,36 @@
     tel.addEventListener('input', () => { if (tel.getAttribute('aria-invalid')) { tel.removeAttribute('aria-invalid'); st.textContent = ''; } });
   });
 })();
+
+/* раскрывающийся раздел (<details id="…">) открывается по ссылке-якорю: «Цены» → ceny.html#katarakta */
+(() => {
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const el = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  });
+})();
+
+/* «Запись»: выбранная услуга подставляется в сообщение WhatsApp; zapis.html?u=<услуга> выбирает её заранее */
+(() => {
+  const send = document.getElementById('zsend');
+  if (!send) return;
+  const radios = [...document.querySelectorAll('.zsel input[name="usluga"]')];
+  const pre = new URLSearchParams(location.search).get('u');
+  const hit = pre && radios.find((r) => r.value === pre);
+  if (hit) hit.checked = true;
+  const update = () => {
+    const cur = radios.find((r) => r.checked);
+    const msg = 'Здравствуйте, я пишу с сайта. Хочу записаться: ' + (cur ? cur.value : 'консультация') + '.';
+    send.href = send.dataset.waBase + '?text=' + encodeURIComponent(msg);
+  };
+  radios.forEach((r) => r.addEventListener('change', update));
+  update();
+})();

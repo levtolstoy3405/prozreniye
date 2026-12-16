@@ -27,7 +27,7 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').
     // якорь на другой странице Z
     for (const [, f, id] of html.matchAll(/href="([\w-]+\.html)#([\w-]+)"/g)) { const h2 = fs.readFileSync(path.join(dir, f), 'utf8'); if (!h2.includes(`id="${id}"`)) bad(`${p}: нет якоря ${f}#${id}`); }
     const nz = (html.match(/id="zapis"/g) || []).length, nm = (html.match(/<\/main>/g) || []).length;
-    if (nz !== 1 || nm !== 1) bad(`${p}: форм записи ${nz}, </main> ${nm} — должно быть по одной`);
+    if ((nz !== (['zapis.html', 'politika.html'].includes(p) ? 0 : 1)) || nm !== 1) bad(`${p}: форм записи ${nz}, </main> ${nm} — должно быть по одной`);
     if (!/href="uslugi\.html"[^>]*data-mega-trigger/.test(html)) bad(`${p}: пункт меню «Услуги» не ведёт на uslugi.html`);
   }
   ok('ссылки, якоря, пункт меню «Услуги» проверены');
@@ -56,6 +56,7 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').
   // 4. вёрстка всех страниц Z на 5 ширинах
   for (const w of widths) for (const p of pages) {
     const ctx = await br.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
+    await ctx.route(/yandex\.ru/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' })); // внешняя карта — не наша вёрстка
     const pg = await ctx.newPage(); const errs = [];
     pg.on('pageerror', e => errs.push('js: ' + e.message));
     pg.on('console', m => m.type() === 'error' && errs.push('console: ' + m.text()));
