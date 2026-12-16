@@ -204,24 +204,27 @@
     <defs>
       <pattern id="op-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#6D8ED8" stroke-width="1.5"/></pattern>
       <marker id="op-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F3485"/></marker>
+      <clipPath id="op-clip"><path d="M40 160 Q240 20 440 160 Q240 300 40 160 Z"/></clipPath>
     </defs>
     <symbol id="op-eye" viewBox="0 0 480 320">
-      <g fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M318 92 A122 122 0 1 0 318 228"/><path d="M318 92 Q384 160 318 228"/>
-        <path d="M311 108 L311 138 M311 182 L311 212" stroke-width="3"/><path d="M98 150 L52 140 M98 170 L52 180"/>
-        <path d="M120 120 Q160 90 200 104 M130 210 Q170 236 214 220" stroke="#6D8ED8" stroke-width="1.5"/>
+      <g clip-path="url(#op-clip)" fill="none">
+        <circle cx="240" cy="160" r="78" fill="#fff" stroke="none"/>
+        <path d="M280.0 160.0 L312.0 160.0 M278.6 170.4 L309.5 178.6 M274.6 180.0 L302.4 196.0 M268.3 188.3 L290.9 210.9 M260.0 194.6 L276.0 222.4 M250.4 198.6 L258.6 229.5 M240.0 200.0 L240.0 232.0 M229.6 198.6 L221.4 229.5 M220.0 194.6 L204.0 222.4 M211.7 188.3 L189.1 210.9 M205.4 180.0 L177.6 196.0 M201.4 170.4 L170.5 178.6 M200.0 160.0 L168.0 160.0 M201.4 149.6 L170.5 141.4 M205.4 140.0 L177.6 124.0 M211.7 131.7 L189.1 109.1 M220.0 125.4 L204.0 97.6 M229.6 121.4 L221.4 90.5 M240.0 120.0 L240.0 88.0 M250.4 121.4 L258.6 90.5 M260.0 125.4 L276.0 97.6 M268.3 131.7 L290.9 109.1 M274.6 140.0 L302.4 124.0 M278.6 149.6 L309.5 141.4" stroke="#6D8ED8" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="240" cy="160" r="78" stroke="#0F3485" stroke-width="2"/>
       </g>
-      <text x="370" y="268" fill="#4565B8">роговица</text><path d="M374 252 L344 200" stroke="#4565B8" fill="none"/>
+      <path d="M40 160 Q240 20 440 160 Q240 300 40 160 Z" fill="none" stroke="#0F3485" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M120 115 L110 102 M180 96 L175 81 M240 90 V75 M300 96 L305 81 M360 115 L370 102" stroke="#0F3485" stroke-width="2" stroke-linecap="round"/>
+      <text x="24" y="274" fill="#4565B8">радужка</text><path d="M90 262 L188 196" stroke="#4565B8" fill="none"/>
     </symbol>
     <symbol id="op-drops" viewBox="0 0 480 320">
-      <g transform="rotate(-40 392 104)" fill="none" stroke="#0F3485" stroke-width="2" stroke-linejoin="round">
-        <path d="M392 104 L406 98 H452 V110 H406 Z"/><path d="M452 95 H466 A9 9 0 0 1 466 113 H452 Z" fill="#DCE2EF"/>
+      <g fill="none" stroke="#0F3485" stroke-width="2" stroke-linejoin="round">
+        <path d="M262 40 L256 30 V14 H268 V30 Z"/><path d="M254 14 H270 V9 A8 8 0 0 0 254 9 Z" fill="#DCE2EF"/>
       </g>
       <g fill="#5FB1E3" fill-opacity=".55" stroke="#0F3485" stroke-width="1.5">
-        <path d="M381 114 C386 121 388 125 388 128 A7 7 0 0 1 374 128 C374 125 376 121 381 114 Z"/>
-        <path d="M369 134 C374 141 376 145 376 148 A7 7 0 0 1 362 148 C362 145 364 141 369 134 Z"/>
+        <path d="M262 46 C266 52 268 55 268 58 A6 6 0 0 1 256 58 C256 55 258 52 262 46 Z"/>
+        <path d="M262 64 C266 70 268 73 268 76 A6 6 0 0 1 256 76 C256 73 258 70 262 64 Z"/>
       </g>
-      <text x="398" y="150" fill="#4565B8">капли</text>
+      <text x="280" y="66" fill="#4565B8">капли</text>
     </symbol>
   </svg>
   <p class="kicker">[ Как проходит операция ]</p>
@@ -234,27 +237,27 @@
     </div>
     <ol class="op__steps">
     <li class="op__step">
-      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе, капли анестезии падают на роговицу"><use href="#op-eye" width="480" height="320"/><use href="#op-drops" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/></svg></figure>
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз спереди, как его видит хирург: капли анестезии падают на роговицу"><use href="#op-eye" width="480" height="320"/><use href="#op-drops" width="480" height="320"/><circle cx="240" cy="160" r="30" fill="#0F3485"/><circle cx="229" cy="149" r="6" fill="#F6F8FC"/><text x="338" y="262" fill="#4565B8">зрачок</text><path d="M352 248 L266 176" stroke="#4565B8" fill="none"/></svg></figure>
       <div class="op__head"><span class="op__n">1</span><h3 class="op__t">Обезболивание каплями</h3></div>
       <p class="op__p">Местная анестезия, без боли.</p>
     </li>
     <li class="op__step">
-      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: в роговице выделен тонкий лоскут"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><path d="M318 92 Q384 160 318 228 L326 220 Q372 160 324 100 Z" fill="#5FB1E3" fill-opacity=".4"/><path d="M324 100 Q372 160 326 220" fill="none" stroke="#0F3485" stroke-width="2" stroke-dasharray="5 5"/><text x="372" y="52" fill="#4565B8">лоскут</text><path d="M384 60 L358 112" stroke="#4565B8" fill="none"/></svg></figure>
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз спереди: на роговице намечен круглый тонкий лоскут"><use href="#op-eye" width="480" height="320"/><circle cx="240" cy="160" r="30" fill="#0F3485"/><circle cx="229" cy="149" r="6" fill="#F6F8FC"/><g clip-path="url(#op-clip)"><path d="M240 164 m-62 0 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0" fill="#5FB1E3" fill-opacity=".22" stroke="#0F3485" stroke-width="2.5" stroke-dasharray="6 5"/></g><text x="346" y="52" fill="#4565B8">лоскут</text><path d="M360 60 L290 124" stroke="#4565B8" fill="none"/></svg></figure>
       <div class="op__head"><span class="op__n">2</span><h3 class="op__t">Лоскут роговицы</h3></div>
       <p class="op__p">Лоскуток роговицы формируют с помощью системы Wave Scan с учётом рисунка радужки и оптики глаза.</p>
     </li>
     <li class="op__step">
-      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: лоскут роговицы отогнут, лазер меняет её форму"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><path d="M318 92 Q352 70 360 40" fill="none" stroke="#0F3485" stroke-width="5" stroke-linecap="round"/><g stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"><path d="M462 112 L370 146"/><path d="M462 160 L374 160"/><path d="M462 208 L370 174"/></g><path d="M366 140 Q374 160 366 180" fill="none" stroke="#5FB1E3" stroke-width="6" stroke-opacity=".45" stroke-linecap="round"/><text x="366" y="34" fill="#4565B8">лоскут</text><text x="404" y="100" fill="#4565B8">лазер</text></svg></figure>
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз спереди: лоскут отогнут, лазер обрабатывает роговицу над зрачком"><use href="#op-eye" width="480" height="320"/><circle cx="240" cy="160" r="30" fill="#0F3485"/><circle cx="229" cy="149" r="6" fill="#F6F8FC"/><g clip-path="url(#op-clip)"><path d="M240 164 m-62 0 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0" fill="none" stroke="#0F3485" stroke-width="1.5" stroke-dasharray="3 5"/></g><ellipse cx="240" cy="58" rx="60" ry="14" fill="#5FB1E3" fill-opacity=".3" stroke="#0F3485" stroke-width="2"/><g fill="none" stroke="#5FB1E3" stroke-width="2"><circle cx="240" cy="160" r="42" stroke-dasharray="7 6"/><path d="M240 112 V132 M240 188 V208 M192 160 H212 M268 160 H288"/></g><g fill="#5FB1E3"><circle cx="240" cy="160" r="5"/><circle cx="222" cy="160" r="3.5"/><circle cx="258" cy="160" r="3.5"/><circle cx="240" cy="142" r="3.5"/><circle cx="240" cy="178" r="3.5"/><circle cx="227" cy="147" r="3"/><circle cx="253" cy="147" r="3"/><circle cx="227" cy="173" r="3"/><circle cx="253" cy="173" r="3"/></g><text x="320" y="40" fill="#4565B8">лоскут отогнут</text><path d="M332 46 L298 56" stroke="#4565B8" fill="none"/><text x="338" y="262" fill="#4565B8">лазер</text><path d="M352 248 L276 194" stroke="#4565B8" fill="none"/></svg></figure>
       <div class="op__head"><span class="op__n">3</span><h3 class="op__t">Лазер меняет форму роговицы</h3></div>
       <p class="op__p">Форму роговицы рассчитывают под ваш глаз, чтобы устранить именно ваши искажения. Так исправляют близорукость, дальнозоркость и астигматизм.</p><p class="op__d">Лазер работает менее 1 минуты</p>
     </li>
     <li class="op__step">
-      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: лоскут роговицы вернули на место"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><path d="M318 92 Q384 160 318 228 L326 220 Q372 160 324 100 Z" fill="#5FB1E3" fill-opacity=".45"/><path d="M318 92 Q384 160 318 228" fill="none" stroke="#5FB1E3" stroke-width="5" stroke-linecap="round"/><path d="M364 40 Q398 66 372 100" fill="none" stroke="#0F3485" stroke-width="2" marker-end="url(#op-arr)"/><text x="282" y="30" fill="#4565B8">лоскут на месте</text></svg></figure>
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз спереди: лоскут роговицы вернули на место"><use href="#op-eye" width="480" height="320"/><circle cx="240" cy="160" r="30" fill="#0F3485"/><circle cx="229" cy="149" r="6" fill="#F6F8FC"/><g clip-path="url(#op-clip)"><path d="M240 164 m-62 0 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0" fill="#5FB1E3" fill-opacity=".18" stroke="#5FB1E3" stroke-width="4"/></g><path d="M326 46 Q300 76 276 102" fill="none" stroke="#0F3485" stroke-width="2" marker-end="url(#op-arr)"/><text x="300" y="34" fill="#4565B8">лоскут на месте</text></svg></figure>
       <div class="op__head"><span class="op__n">4</span><h3 class="op__t">Лоскут на место</h3></div>
       <p class="op__p">Лоскуток возвращают на место. Реабилитация — день-два.</p>
     </li>
     <li class="op__step">
-      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: лучи света сходятся на сетчатке"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><g fill="none" stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"><path d="M470 128 L349 134 L98 160"/><path d="M470 160 L351 160 L98 160"/><path d="M470 192 L349 186 L98 160"/></g><circle cx="98" cy="160" r="5" fill="#5FB1E3"/><text x="14" y="116" fill="#4565B8">сетчатка</text><path d="M50 122 L94 154" stroke="#4565B8" fill="none"/></svg></figure>
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз спереди: операция закончена, роговица чистая"><use href="#op-eye" width="480" height="320"/><circle cx="240" cy="160" r="30" fill="#0F3485"/><circle cx="229" cy="149" r="6" fill="#F6F8FC"/><g fill="none" stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"><path d="M240 26 V50 M318 38 L306 58 M162 38 L174 58"/></g><text x="338" y="262" fill="#4565B8">зрачок</text><path d="M352 248 L266 176" stroke="#4565B8" fill="none"/></svg></figure>
       <div class="op__head"><span class="op__n">5</span><h3 class="op__t">Готово</h3></div>
       <p class="op__p">Вся операция занимает 10–15 минут. После — 30–60 минут отдыха в клинике под наблюдением врача.</p><p class="op__d">10–15 минут</p>
     </li>
