@@ -834,3 +834,14 @@ summary:focus-visible { outline-offset: -3px; border-radius: var(--r-card); }
   .hub__more .pill { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .simcard, .simcard__arr { transition: none; } }
+/* правки по ревизору дизайна этапа 4 */
+.uhero__shade { background: linear-gradient(90deg, rgba(8, 37, 105, .86) 0%, rgba(8, 37, 105, .74) 50%, rgba(8, 37, 105, .2) 82%); }
+.uhero__p { font-weight: 400; }
+.uhero:not(.uhero--device) :focus-visible { outline-color: #fff; }
+.uhero__dev img, .simcard__ph--device img { filter: brightness(1.06) contrast(1.04); }
+@media (max-width: 720px) {
+  .uhero__bg { object-position: var(--pos-m, var(--pos, 50% 50%)); }
+  .uhero:not(.uhero--device) { padding-top: 260px; }
+  .uhero__shade { background: linear-gradient(180deg, rgba(8, 37, 105, 0) 0%, rgba(8, 37, 105, .15) 28%, rgba(8, 37, 105, .85) 50%, rgba(8, 37, 105, .92) 100%); }
+  .uhero__dev { margin-top: 16px; }
+}
