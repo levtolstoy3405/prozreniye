@@ -116,9 +116,26 @@
     go(0); restart();
   }
 
+  /* ---------- лента наград/курсов: кнопки «назад / вперёд», без автопрокрутки ---------- */
+  document.querySelectorAll('[data-rail]').forEach((r) => {
+    const t = r.querySelector('[data-rail-track]');
+    const prev = r.querySelector('[data-rail-prev]');
+    const next = r.querySelector('[data-rail-next]');
+    const step = () => t.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(t).columnGap) || 0);
+    const upd = () => {
+      prev.disabled = t.scrollLeft <= 2;
+      next.disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 2;
+      r.querySelector('.rail__nav').hidden = prev.disabled && next.disabled;
+    };
+    prev.addEventListener('click', () => t.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => t.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    t.addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd); upd();
+  });
+
   /* ---------- появление при прокрутке: 22px + прозрачность, 0.7 с, соседи по 70 мс ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    const sel = '.kicker, .motto__t, .motto__p, .scard, .doctor__panel, .tcard, .why__intro, .wrow, .study__card, .rcard, .consult__panel';
+    const sel = '.kicker, .motto__t, .motto__p, .scard, .doctor__panel, .tcard, .why__intro, .wrow, .study__card, .rcard, .consult__panel, .intro, .sci, .edu__item, .recog__card, .dfact, .std__card';
     const els = document.querySelectorAll(sel);
     document.documentElement.classList.add('reveal-on');
     els.forEach((el) => {
