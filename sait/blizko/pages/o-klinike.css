@@ -1,0 +1,8 @@
+.chips span.chip { cursor: default; }
+a.card.docl { display: block; text-decoration: none; color: inherit; }
+a.card.docl:hover h3 { text-decoration: underline; }
+.kont .card h3 { font-size: 1.125rem; }
+.kont .card h3 a { color: var(--navy-700); text-decoration: none; }
+.kont .card h3 a:hover { text-decoration: underline; }
+.kmail a { color: var(--navy-700); }
+.docs-band .card.box { background: #fff; }

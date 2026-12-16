@@ -23,6 +23,8 @@ for src in sorted((root / 'src').glob('*.html')):
     head = re.sub(r'\{\{CUR:(\w+)\}\}', lambda m: ' aria-current="page"' if m.group(1) == active else '', head)
     body = re.sub(r'\{\{BOOKING:(.+?)\}\}', lambda m: P['booking'].replace('{{BOOK_TITLE}}', m.group(1)), body)
     html = head + '\n' + body + P['footer']
+    if 'id="zapis"' not in html:  # страница без формы: запись ведёт на форму главной
+        html = html.replace('href="#zapis"', 'href="index.html#zapis"')
     left = re.findall(r'\{\{[^}]*\}\}', html)
     assert not left, f'{src.name}: не заменено {left}'
     (root / src.name).write_text(html)

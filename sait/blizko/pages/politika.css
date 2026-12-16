@@ -1,0 +1,8 @@
+.ptoc { margin-bottom: 0; }
+.pnote { max-width: 46em; }
+.prose h2:first-child { margin-top: 48px; }
+.prose dl.req { margin: 24px 0 0; border-top: 1px solid var(--mist); }
+.prose dl.req > div { display: grid; grid-template-columns: 11em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--mist); }
+.prose dl.req dt { color: var(--muted); }
+.prose dl.req dd { margin: 0; }
+@media (max-width: 640px) { .prose dl.req > div { grid-template-columns: 1fr; gap: 4px; } }

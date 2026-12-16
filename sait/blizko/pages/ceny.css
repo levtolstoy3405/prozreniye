@@ -1,0 +1,26 @@
+/* Страница «Цены»: поиск по прайсу и чипы-переходы */
+.ptools { position: sticky; top: 88px; z-index: 10; background: rgba(255,255,255,.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 14px 0; margin-top: -32px; }
+.ptools .wrap { display: grid; grid-template-columns: minmax(240px, 270px) 1fr; gap: 16px 16px; align-items: center; }
+.search { position: relative; display: block; }
+.search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--navy-500); pointer-events: none; }
+.search input { width: 100%; min-height: 48px; padding: 0 16px 0 46px; border-radius: 999px; border: 1.5px solid var(--edge); background: #fff; font: inherit; font-size: 1rem; color: var(--ink); }
+.search input:focus { outline: none; border-color: var(--navy-700); box-shadow: 0 0 0 3px #BFD3F5; }
+.skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ptools .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.ptools .chips::-webkit-scrollbar { display: none; }
+.ptools .chip { flex: none; white-space: nowrap; padding: 0 12px; font-size: 0.875rem; }
+.ptools .chips { gap: 6px; }
+.plist { padding-top: 48px; padding-bottom: 80px; }
+.pgroup { scroll-margin-top: 180px; }
+.pgroup[hidden], .prow[hidden] { display: none; }
+.prow mark { background: #FFE9A8; color: inherit; border-radius: 4px; padding: 0 2px; }
+.empty { display: none; padding: 40px 28px; border-radius: var(--r-md); background: var(--sky-100); text-align: center; color: var(--ink); }
+.empty b { display: block; margin-bottom: 8px; font-size: 1.25rem; color: var(--navy-700); }
+.empty a { color: var(--navy-700); font-weight: 600; white-space: nowrap; }
+.legal { margin-top: 40px; color: var(--muted); font-size: 0.875rem; max-width: 52em; }
+@media (max-width: 960px) {
+  .ptools { top: 68px; margin-top: -16px; }
+  .ptools .wrap { grid-template-columns: 1fr; gap: 10px; }
+  .pgroup { scroll-margin-top: 190px; }
+  .plist { padding-top: 32px; }
+}

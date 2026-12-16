@@ -1,0 +1,43 @@
+/* Профиль врача: портрет с прозрачным фоном стоит на нижнем краю тёмного верха, позади волны */
+.phero.prof .frame { align-items: stretch; }
+.phero.prof .frame::before { right: 2%; bottom: -20px; width: 460px; opacity: .22; }
+.phero.prof .over { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 48px; }
+.phero.prof .over > div:first-child { max-width: 40em; }
+.phero.prof .role { margin-top: 16px; color: var(--sky-500); font-weight: 500; }
+.phero.prof h1 { max-width: none; margin-top: 8px; font-size: clamp(2rem, 3.8vw, 3.25rem); }
+.phero.prof .regalia { margin-top: 16px; font-size: 1.0625rem; color: rgba(255,255,255,.84); }
+.phero.prof .ctas { justify-content: flex-start; margin-top: 28px; }
+.phero.prof .sched { margin-top: 20px; font-size: .9375rem; color: rgba(255,255,255,.7); }
+.phero.prof .sched b { color: #fff; font-weight: 500; }
+.phero.prof .portrait { position: absolute; right: clamp(24px, 6vw, 96px); bottom: 0; height: min(100%, 400px); display: flex; align-items: flex-end; z-index: 0; pointer-events: none; }
+.phero.prof .portrait img { height: 100%; width: auto; max-width: none; display: block; }
+
+/* Биография: год слева, текст справа */
+.bio { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bio li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 20px 24px; border-radius: var(--r-md); background: var(--mist); align-items: baseline; }
+.bio .y { font-weight: 600; color: var(--navy-700); font-size: 1.125rem; }
+.bio p { color: var(--ink); }
+.bio-side { position: sticky; top: 112px; }
+.docs-band .bio li { background: #fff; }
+.card.box .price { margin-top: 16px; font-weight: 600; color: var(--navy-700); font-size: 1.375rem; }
+.card.box .kicker + h3 { margin-top: 4px; }
+
+@media (max-width: 1100px) {
+  .phero.prof .over > div:first-child { padding-right: 0; }
+  .phero.prof .portrait { position: relative; right: auto; height: 300px; justify-content: center; margin: -8px auto 0; width: 100%; }
+  .phero.prof .frame { flex-direction: column; }
+  .phero.prof .frame::before { right: 50%; transform: translateX(50%); bottom: -10px; }
+}
+@media (max-width: 760px) {
+  .bio li { grid-template-columns: 1fr; gap: 4px; padding: 16px 18px; }
+  .phero.prof .over { padding: 40px 20px 8px; }
+  .phero.prof .portrait { height: 260px; }
+}
+
+/* Карточки на сером фоне — белые */
+.docs-band .card.box, .docs-band .mini-doc { background: #fff; }
+.docs-band .mini-doc { grid-template-columns: 112px 1fr; gap: 16px; padding: 24px 24px 0; }
+.docs-band .mini-doc img { width: 112px; }
+.docs-band .mini-doc h3 { font-size: 1.1875rem; }
+.rev.maprev { grid-template-columns: 1fr; }
+.card.box .more { display: flex; }
