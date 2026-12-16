@@ -211,3 +211,37 @@
   radios.forEach((r) => r.addEventListener('change', update));
   update();
 })();
+
+/* Схема операции: на широком экране без reduced-motion рисунок закреплён, шаги сменяют его при прокрутке.
+   Иначе (и без JS) — все шаги списком, у каждого свой рисунок. */
+(() => {
+  const ops = document.querySelectorAll('[data-op]');
+  if (!ops.length) return;
+  const wide = matchMedia('(min-width: 1101px)');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  ops.forEach((op) => {
+    const steps = [...op.querySelectorAll('.op__step')];
+    const art = op.querySelector('.op__art');
+    const num = op.querySelector('.op__num b');
+    const bar = op.querySelector('.op__bar');
+    const pics = steps.map((s) => art.appendChild(s.querySelector('.op__fig svg').cloneNode(true)));
+    const dashes = steps.map(() => bar.appendChild(document.createElement('i')));
+    const set = (i) => {
+      op.dataset.cur = i + 1;
+      num.textContent = i + 1;
+      [steps, pics, dashes].forEach((list) => list.forEach((el, k) => el.classList.toggle('is-on', k === i)));
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) set(steps.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -55% 0px' });
+    const mode = () => {
+      const live = wide.matches && !rm.matches;
+      op.classList.toggle('is-live', live);
+      io.disconnect();
+      if (live) { set(0); steps.forEach((s) => io.observe(s)); }
+    };
+    wide.addEventListener('change', mode);
+    rm.addEventListener('change', mode);
+    mode();
+  });
+})();

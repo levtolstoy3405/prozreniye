@@ -1030,3 +1030,45 @@ body:has(.zsel) .wa-float { display: none; }
 @media (max-width: 1240px) { .orbit__wrap { align-items: start; } .orbit__side { padding-bottom: 0; } }
 @media (min-width: 721px) and (max-width: 1100px) { .lawc__card--plain { grid-column: 1 / -1; } }
 @media (max-width: 900px) { .kont { grid-template-columns: 1fr; gap: 40px; } .kont__map { min-height: 440px; } }
+
+/* ---------- схема операции «Как проходит операция» (план «Пациентам», этап 1) ----------
+   Стиль рисунков A «чертёж» (SPEC docs/specs/patsientam): тонкие линии #0F3485 на #F6F8FC, подписи #4565B8, лазер #5FB1E3.
+   Без JS, на экранах ≤1100 и при reduced-motion — все шаги списком, рисунок над подписью.
+   .is-live (JS, широкий экран): рисунок закреплён слева, шаги справа сменяют его при прокрутке. */
+.op { margin-top: var(--section); }
+.op .op__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.op svg { display: block; width: 100%; height: 100%; font-family: var(--font); font-size: 17px; font-weight: 400; }
+.op svg text { paint-order: stroke; stroke: #F6F8FC; stroke-width: 6px; stroke-linejoin: round; } /* подпись поверх линий читается */
+.op__wrap { margin-top: 50px; }
+.op__stage { display: none; }
+.op__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.op__step { padding: 22px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.op__fig { margin: 0 0 22px; aspect-ratio: 3 / 2; border-radius: 14px; background: #F6F8FC; overflow: hidden; }
+.op__head { display: flex; align-items: center; gap: 14px; }
+.op__n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sky-200); color: var(--navy-900); font-weight: 500; font-size: 15px; }
+.op__t { font-size: var(--fs-h3s); line-height: 1.25; font-weight: 400; text-transform: uppercase; }
+.op__p { margin-top: 12px; font-size: 15px; line-height: 1.45; font-weight: 300; color: var(--muted); }
+.op__d { margin-top: 12px; font-size: var(--fs-small); font-weight: 500; color: var(--navy-700); }
+.op__num { margin-top: 16px; display: flex; align-items: center; gap: 16px; font-size: var(--fs-small); color: var(--muted); }
+.op__num b { font-weight: 500; color: var(--navy-700); }
+.op__bar { display: flex; gap: 6px; }
+.op__bar i { width: 28px; height: 4px; border-radius: 2px; background: var(--line); transition: background .3s var(--ease-out); }
+.op__bar i.is-on { background: var(--navy-700); }
+
+.op.is-live .op__wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+.op.is-live .op__stage { display: block; position: sticky; top: max(40px, calc(50vh - 260px)); }
+.op__art { position: relative; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: var(--r-card); background: #F6F8FC; overflow: hidden; }
+.op__art svg { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease-out); }
+.op__art svg.is-on { opacity: 1; }
+.op.is-live .op__steps { grid-template-columns: 1fr; gap: 0; }
+.op.is-live .op__step { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; padding: 0; border: 0; background: none; opacity: .35; transition: opacity .35s var(--ease-out); }
+.op.is-live .op__step.is-on { opacity: 1; }
+.op.is-live .op__fig { display: none; }
+.op.is-live .op__t { font-size: var(--fs-h3); }
+.op.is-live .op__p { font-size: var(--fs-body); max-width: 440px; }
+
+@media (max-width: 720px) {
+  .op__steps { grid-template-columns: 1fr; }
+  .op__step { padding: 16px; }
+  .op__fig { margin-bottom: 18px; }
+}

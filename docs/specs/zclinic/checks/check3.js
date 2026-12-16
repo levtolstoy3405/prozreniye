@@ -104,7 +104,7 @@ const ok = (m) => console.log('ok  ', m);
   await pg.click('.mega__cat[href="katarakta.html"]'); await pg.waitForLoadState();
   const h1k = (await pg.textContent('h1')).trim();
   pg.url().endsWith('katarakta.html') && /катаракт/i.test(h1k) ? ok(`меню → «${h1k}»`) : bad('меню → катаракта: ' + pg.url());
-  const stepsK = await pg.locator('#etapy .step').count();
+  const stepsK = await pg.locator('#etapy .op__step').count(); // этап 1 «Пациентам»: этапы катаракты стали схемой
   stepsK === 8 ? ok('катаракта: 8 этапов') : bad(`катаракта: этапов ${stepsK}, нужно 8`);
   const rows = await pg.locator('.ptable tbody tr').count();
   rows === 8 ? ok('катаракта: таблица из 8 линз') : bad(`катаракта: строк в таблице ${rows}`);

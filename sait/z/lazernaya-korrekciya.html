@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/logo-eye.png" type="image/png">
 <link rel="stylesheet" href="fonts/jost.css">
-<link rel="stylesheet" href="z.css?v=01846ba3">
+<link rel="stylesheet" href="z.css?v=46b31bb5">
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -199,6 +199,69 @@
   </ol>
 </section>
 
+<section class="op shell" id="operaciya" data-op aria-labelledby="op-t">
+  <svg class="op__defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="op-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#6D8ED8" stroke-width="1.5"/></pattern>
+      <marker id="op-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F3485"/></marker>
+    </defs>
+    <symbol id="op-eye" viewBox="0 0 480 320">
+      <g fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M318 92 A122 122 0 1 0 318 228"/><path d="M318 92 Q384 160 318 228"/>
+        <path d="M311 108 L311 138 M311 182 L311 212" stroke-width="3"/><path d="M98 150 L52 140 M98 170 L52 180"/>
+        <path d="M120 120 Q160 90 200 104 M130 210 Q170 236 214 220" stroke="#6D8ED8" stroke-width="1.5"/>
+      </g>
+      <text x="370" y="268" fill="#4565B8">роговица</text><path d="M374 252 L344 200" stroke="#4565B8" fill="none"/>
+    </symbol>
+    <symbol id="op-drops" viewBox="0 0 480 320">
+      <g transform="rotate(-40 392 104)" fill="none" stroke="#0F3485" stroke-width="2" stroke-linejoin="round">
+        <path d="M392 104 L406 98 H452 V110 H406 Z"/><path d="M452 95 H466 A9 9 0 0 1 466 113 H452 Z" fill="#DCE2EF"/>
+      </g>
+      <g fill="#5FB1E3" fill-opacity=".55" stroke="#0F3485" stroke-width="1.5">
+        <path d="M381 114 C386 121 388 125 388 128 A7 7 0 0 1 374 128 C374 125 376 121 381 114 Z"/>
+        <path d="M369 134 C374 141 376 145 376 148 A7 7 0 0 1 362 148 C362 145 364 141 369 134 Z"/>
+      </g>
+      <text x="398" y="150" fill="#4565B8">капли</text>
+    </symbol>
+  </svg>
+  <p class="kicker">[ Как проходит операция ]</p>
+  <h2 class="steps__t" id="op-t">Что происходит с глазом на столе</h2>
+  <p class="steps__p">Сама коррекция Super LASIK занимает 10–15 минут под местной анестезией. Листайте — рисунок покажет каждый шаг.</p>
+  <div class="op__wrap">
+    <div class="op__stage" aria-hidden="true">
+      <div class="op__art"></div>
+      <div class="op__num"><span class="op__bar"></span><span>Шаг <b>1</b> из 5</span></div>
+    </div>
+    <ol class="op__steps">
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе, капли анестезии падают на роговицу"><use href="#op-eye" width="480" height="320"/><use href="#op-drops" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">1</span><h3 class="op__t">Обезболивание каплями</h3></div>
+      <p class="op__p">Местная анестезия, без боли.</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: в роговице выделен тонкий лоскут"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><path d="M318 92 Q384 160 318 228 L326 220 Q372 160 324 100 Z" fill="#5FB1E3" fill-opacity=".4"/><path d="M324 100 Q372 160 326 220" fill="none" stroke="#0F3485" stroke-width="2" stroke-dasharray="5 5"/><text x="372" y="52" fill="#4565B8">лоскут</text><path d="M384 60 L358 112" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">2</span><h3 class="op__t">Лоскут роговицы</h3></div>
+      <p class="op__p">Лоскуток роговицы формируют с помощью системы Wave Scan с учётом рисунка радужки и оптики глаза.</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: лоскут роговицы отогнут, лазер меняет её форму"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><path d="M318 92 Q352 70 360 40" fill="none" stroke="#0F3485" stroke-width="5" stroke-linecap="round"/><g stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"><path d="M462 112 L370 146"/><path d="M462 160 L374 160"/><path d="M462 208 L370 174"/></g><path d="M366 140 Q374 160 366 180" fill="none" stroke="#5FB1E3" stroke-width="6" stroke-opacity=".45" stroke-linecap="round"/><text x="366" y="34" fill="#4565B8">лоскут</text><text x="404" y="100" fill="#4565B8">лазер</text></svg></figure>
+      <div class="op__head"><span class="op__n">3</span><h3 class="op__t">Лазер меняет форму роговицы</h3></div>
+      <p class="op__p">Форму роговицы рассчитывают под ваш глаз, чтобы устранить именно ваши искажения. Так исправляют близорукость, дальнозоркость и астигматизм.</p><p class="op__d">Лазер работает менее 1 минуты</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: лоскут роговицы вернули на место"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><path d="M318 92 Q384 160 318 228 L326 220 Q372 160 324 100 Z" fill="#5FB1E3" fill-opacity=".45"/><path d="M318 92 Q384 160 318 228" fill="none" stroke="#5FB1E3" stroke-width="5" stroke-linecap="round"/><path d="M364 40 Q398 66 372 100" fill="none" stroke="#0F3485" stroke-width="2" marker-end="url(#op-arr)"/><text x="282" y="30" fill="#4565B8">лоскут на месте</text></svg></figure>
+      <div class="op__head"><span class="op__n">4</span><h3 class="op__t">Лоскут на место</h3></div>
+      <p class="op__p">Лоскуток возвращают на место. Реабилитация — день-два.</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: лучи света сходятся на сетчатке"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#0F3485" stroke-width="2"/><text x="214" y="74" fill="#4565B8">хрусталик</text><path d="M258 82 L286 124" stroke="#4565B8" fill="none"/><g fill="none" stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"><path d="M470 128 L349 134 L98 160"/><path d="M470 160 L351 160 L98 160"/><path d="M470 192 L349 186 L98 160"/></g><circle cx="98" cy="160" r="5" fill="#5FB1E3"/><text x="14" y="116" fill="#4565B8">сетчатка</text><path d="M50 122 L94 154" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">5</span><h3 class="op__t">Готово</h3></div>
+      <p class="op__p">Вся операция занимает 10–15 минут. После — 30–60 минут отдыха в клинике под наблюдением врача.</p><p class="op__d">10–15 минут</p>
+    </li>
+    </ol>
+  </div>
+</section>
+
 <section class="doctor" aria-labelledby="doctor-t">
   <img class="doctor__bg" src="img/reception.jpg" alt="" loading="lazy">
   <div class="shell doctor__shell">
@@ -350,6 +413,6 @@
   <span class="wa-float__t"><span class="wa-float__long">Написать в </span>WhatsApp</span>
 </a>
 
-<script src="z.js?v=01846ba3" defer></script>
+<script src="z.js?v=46b31bb5" defer></script>
 </body>
 </html>

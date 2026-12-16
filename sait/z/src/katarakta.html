@@ -101,20 +101,82 @@
   </table>
 </section>
 
-<section class="steps shell" id="etapy" aria-labelledby="etapy-t">
+<section class="op shell" id="etapy" data-op aria-labelledby="etapy-t">
+  <svg class="op__defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="op-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#6D8ED8" stroke-width="1.5"/></pattern>
+      <marker id="op-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F3485"/></marker>
+    </defs>
+    <symbol id="op-eye" viewBox="0 0 480 320">
+      <g fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M318 92 A122 122 0 1 0 318 228"/><path d="M318 92 Q384 160 318 228"/>
+        <path d="M311 108 L311 138 M311 182 L311 212" stroke-width="3"/><path d="M98 150 L52 140 M98 170 L52 180"/>
+        <path d="M120 120 Q160 90 200 104 M130 210 Q170 236 214 220" stroke="#6D8ED8" stroke-width="1.5"/>
+      </g>
+      <text x="370" y="268" fill="#4565B8">роговица</text><path d="M374 252 L344 200" stroke="#4565B8" fill="none"/>
+    </symbol>
+    <symbol id="op-drops" viewBox="0 0 480 320">
+      <g transform="rotate(-40 392 104)" fill="none" stroke="#0F3485" stroke-width="2" stroke-linejoin="round">
+        <path d="M392 104 L406 98 H452 V110 H406 Z"/><path d="M452 95 H466 A9 9 0 0 1 466 113 H452 Z" fill="#DCE2EF"/>
+      </g>
+      <g fill="#5FB1E3" fill-opacity=".55" stroke="#0F3485" stroke-width="1.5">
+        <path d="M381 114 C386 121 388 125 388 128 A7 7 0 0 1 374 128 C374 125 376 121 381 114 Z"/>
+        <path d="M369 134 C374 141 376 145 376 148 A7 7 0 0 1 362 148 C362 145 364 141 369 134 Z"/>
+      </g>
+      <text x="398" y="150" fill="#4565B8">капли</text>
+    </symbol>
+  </svg>
   <p class="kicker">[ Как проходит операция ]</p>
   <h2 class="steps__t" id="etapy-t">Восемь шагов за 10–20 минут</h2>
   <p class="steps__p">Факоэмульсификация в «Прозрении» — безопасный и быстрый метод удаления хрусталика с помощью современных технологий и рук опытного врача.</p>
-  <ol class="steps__grid steps__grid--4">
-    <li class="step"><span class="step__n">1</span><h3 class="step__t">Обезболивание</h3><p class="step__p">Капельная анестезия. Вы чувствуете только свет лампы над столом</p></li>
-    <li class="step"><span class="step__n">2</span><h3 class="step__t">Микропрокол</h3><p class="step__p">Хирург делает в роговице микроскопический прокол шириной всего 1,8 мм</p></li>
-    <li class="step"><span class="step__n">3</span><h3 class="step__t">Факоэмульсификация</h3><p class="step__p">Через прокол вводят наконечник: ультразвук превращает хрусталик в эмульсию и удаляет её</p><p class="step__d">3–7 минут</p></li>
-    <li class="step"><span class="step__n">4</span><h3 class="step__t">Имплантация ИОЛ</h3><p class="step__p">Сложенную искусственную линзу вводят в глаз через инжектор</p><p class="step__d">1–2 минуты</p></li>
-    <li class="step"><span class="step__n">5</span><h3 class="step__t">Раскрытие линзы</h3><p class="step__p">Линза встаёт на место старого хрусталика и раскрывается сама</p></li>
-    <li class="step"><span class="step__n">6</span><h3 class="step__t">Фиксация линзы</h3><p class="step__p">Хирург закрепляет линзу опорными усиками в правильном положении</p></li>
-    <li class="step"><span class="step__n">7</span><h3 class="step__t">Завершение</h3><p class="step__p">Зашивать микропрокол не нужно — он заживает самостоятельно</p></li>
-    <li class="step"><span class="step__n">8</span><h3 class="step__t">Результат</h3><p class="step__p">Вы можете вздохнуть с облегчением и видеть мир без надоевшей мешающей пелены</p></li>
-  </ol>
+  <div class="op__wrap">
+    <div class="op__stage" aria-hidden="true">
+      <div class="op__art"></div>
+      <div class="op__num"><span class="op__bar"></span><span>Шаг <b>1</b> из 8</span></div>
+    </div>
+    <ol class="op__steps">
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе с мутным хрусталиком, капли анестезии падают на роговицу"><use href="#op-eye" width="480" height="320"/><use href="#op-drops" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="url(#op-hatch)" stroke="#0F3485" stroke-width="2"/><text x="120" y="26" fill="#4565B8">мутный хрусталик</text><path d="M246 34 L284 124" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">1</span><h3 class="op__t">Обезболивание</h3></div>
+      <p class="op__p">Капельная анестезия. Вы чувствуете только свет лампы над столом</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: в краю роговицы сделан микропрокол"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="url(#op-hatch)" stroke="#0F3485" stroke-width="2"/><text x="120" y="26" fill="#4565B8">мутный хрусталик</text><path d="M246 34 L284 124" stroke="#4565B8" fill="none"/><path d="M440 72 L352 120" stroke="#0F3485" stroke-width="2" stroke-linecap="round"/><path d="M464 59 L440 72" stroke="#0F3485" stroke-width="8" stroke-linecap="round"/><path d="M347 121 L337 131" stroke="#5FB1E3" stroke-width="4" stroke-linecap="round"/><text x="358" y="168" fill="#4565B8">прокол 1,8 мм</text><path d="M378 152 L348 128" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">2</span><h3 class="op__t">Микропрокол</h3></div>
+      <p class="op__p">Хирург делает в роговице микроскопический прокол шириной всего 1,8 мм</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: наконечник через прокол разрушает хрусталик ультразвуком"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="url(#op-hatch)" fill-opacity=".45" stroke="#0F3485" stroke-width="2" stroke-dasharray="6 4"/><path d="M450 92 L300 154" stroke="#0F3485" stroke-width="4" stroke-linecap="round"/><path d="M466 85 L450 92" stroke="#0F3485" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"><path d="M288 142 A16 16 0 0 0 290 170"/><path d="M280 136 A26 26 0 0 0 284 180"/></g><text x="150" y="166" fill="#4565B8">ультразвук</text><path d="M240 160 L272 158" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">3</span><h3 class="op__t">Факоэмульсификация</h3></div>
+      <p class="op__p">Через прокол вводят наконечник: ультразвук превращает хрусталик в эмульсию и удаляет её</p><p class="op__d">3–7 минут</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: через инжектор вводят сложенную линзу"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#6D8ED8" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M470 76 L350 124" fill="none" stroke="#0F3485" stroke-width="12" stroke-linecap="round"/><path d="M470 76 L350 124" fill="none" stroke="#F6F8FC" stroke-width="8" stroke-linecap="round"/><ellipse cx="324" cy="138" rx="4" ry="11" transform="rotate(-25 324 138)" fill="#5FB1E3" fill-opacity=".6" stroke="#0F3485" stroke-width="1.5"/><text x="300" y="30" fill="#4565B8">сложенная линза</text><path d="M344 38 L326 126" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">4</span><h3 class="op__t">Имплантация ИОЛ</h3></div>
+      <p class="op__p">Сложенную искусственную линзу вводят в глаз через инжектор</p><p class="op__d">1–2 минуты</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: линза на месте хрусталика раскрывается"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="13" ry="36" fill="none" stroke="#6D8ED8" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M470 76 L404 102" fill="none" stroke="#0F3485" stroke-width="12" stroke-linecap="round"/><path d="M470 76 L404 102" fill="none" stroke="#F6F8FC" stroke-width="8" stroke-linecap="round"/><ellipse cx="292" cy="160" rx="6" ry="22" fill="#5FB1E3" fill-opacity=".35" stroke="#0F3485" stroke-width="2"/><path d="M292 138 q-12 -6 -6 -16 M292 182 q-12 6 -6 16" fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round"/><text x="110" y="26" fill="#4565B8">линза раскрывается</text><path d="M246 34 L286 134" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">5</span><h3 class="op__t">Раскрытие линзы</h3></div>
+      <p class="op__p">Линза встаёт на место старого хрусталика и раскрывается сама</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: искусственная линза закреплена опорными усиками"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="9" ry="32" fill="#5FB1E3" fill-opacity=".3" stroke="#0F3485" stroke-width="2"/><path d="M292 130 Q262 116 282 98 M292 190 Q262 204 282 222" fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round"/><text x="120" y="26" fill="#4565B8">опорные усики</text><path d="M232 34 L276 100" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">6</span><h3 class="op__t">Фиксация линзы</h3></div>
+      <p class="op__p">Хирург закрепляет линзу опорными усиками в правильном положении</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: линза на месте, микропрокол заживает сам"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="9" ry="32" fill="#5FB1E3" fill-opacity=".3" stroke="#0F3485" stroke-width="2"/><path d="M292 130 Q262 116 282 98 M292 190 Q262 204 282 222" fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round"/><path d="M346 122 L340 128" stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"/><text x="330" y="30" fill="#4565B8">прокол без швов</text><path d="M380 38 L348 118" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">7</span><h3 class="op__t">Завершение</h3></div>
+      <p class="op__p">Зашивать микропрокол не нужно — он заживает самостоятельно</p>
+    </li>
+    <li class="op__step">
+      <figure class="op__fig"><svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: свет через новую линзу сходится на сетчатке"><use href="#op-eye" width="480" height="320"/><ellipse cx="292" cy="160" rx="9" ry="32" fill="#5FB1E3" fill-opacity=".3" stroke="#0F3485" stroke-width="2"/><path d="M292 130 Q262 116 282 98 M292 190 Q262 204 282 222" fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#5FB1E3" stroke-width="2" stroke-linecap="round"><path d="M470 128 L349 134 L98 160"/><path d="M470 160 L351 160 L98 160"/><path d="M470 192 L349 186 L98 160"/></g><circle cx="98" cy="160" r="5" fill="#5FB1E3"/><text x="14" y="116" fill="#4565B8">сетчатка</text><path d="M50 122 L94 154" stroke="#4565B8" fill="none"/><text x="150" y="26" fill="#4565B8">новая линза</text><path d="M232 34 L284 126" stroke="#4565B8" fill="none"/></svg></figure>
+      <div class="op__head"><span class="op__n">8</span><h3 class="op__t">Результат</h3></div>
+      <p class="op__p">Вы можете вздохнуть с облегчением и видеть мир без надоевшей мешающей пелены</p>
+    </li>
+    </ol>
+  </div>
 </section>
 
 <section class="doctor" aria-labelledby="doctor-t">

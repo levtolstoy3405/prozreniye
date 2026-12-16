@@ -25,7 +25,7 @@
 ## «Пациентам» и схемы операций
 - SPEC согласован: `docs/specs/patsientam/SPEC.md` (чат = поиск по готовым ответам + WhatsApp; схемы для лазерной коррекции и катаракты; тексты только с сайта клиники — `docs/specs/patsientam/clinic-content.md`; стиль A «чертёж», образец `sait/blizko/_shemy-varianty.html`).
 - План: `docs/plans/patsientam.md`, этап 1 — схемы на страницах услуг, этап 2 — страница `patsientam.html`.
-- **Следующий шаг:** этап 1 — блок «Как проходит операция» со схемой в стиле A на `lazernaya-korrekciya` и `katarakta` (рисунок закреплён, шаги меняются при прокрутке; телефон и reduced-motion — списком).
+- Этап 1 (схемы) сделан 16.12 в варианте Z: `lazernaya-korrekciya` (новый блок #operaciya, 5 шагов) и `katarakta` (#etapy стал схемой, 8 шагов). Проверка — `docs/specs/zclinic/checks/check6-shemy.js <папка снимков>`. Ждёт «принято». Следующий шаг — этап 2, страница «Пациентам».
 
 ## Проверка картинок
 Playwright лежит в scratchpad прошлой сессии (может пропасть); браузер: `~/Library/Caches/ms-playwright/chromium_headless_shell-1255/.../chrome-headless-shell`. Локальный просмотр: `python3 -m http.server 4500 --bind 127.0.0.1` из корня проекта.
