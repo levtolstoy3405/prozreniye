@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Варианты стиля схем операций · Прозрение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blizko.css">
+<style>
+  body { background: #fff; }
+  .vwrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; }
+  .vwrap > h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .vwrap > p { margin-top: 12px; color: var(--muted, #4F5B7A); max-width: 680px; }
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .v { display: flex; flex-direction: column; gap: 16px; }
+  .v .lbl { font-weight: 600; color: var(--navy-700); font-size: 1.125rem; }
+  .v .lbl small { display: block; font-weight: 400; color: #4F5B7A; font-size: .9375rem; margin-top: 4px; }
+  .art { border-radius: 20px; overflow: hidden; aspect-ratio: 3 / 2; }
+  .art svg { display: block; width: 100%; height: 100%; }
+  .cap { display: flex; gap: 12px; align-items: flex-start; }
+  .cap .n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--navy-700); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: .9375rem; }
+  .cap b { display: block; color: var(--navy-700); }
+  .cap span { color: #4F5B7A; font-size: .9375rem; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 28px; height: 4px; border-radius: 2px; background: #DCE2EF; }
+  .dots i.on { background: var(--navy-700); }
+  @media (max-width: 960px) { .vgrid { grid-template-columns: 1fr; max-width: 520px; } }
+</style>
+</head>
+<body>
+<div class="vwrap">
+  <h1>Как будут выглядеть схемы операций</h1>
+  <p>Один и тот же шаг лазерной коррекции в трёх стилях. На странице рисунок стоит на месте, а шаги меняются, пока человек листает: капли → лоскут → лазер → лоскут на место → готово.</p>
+
+  <div class="vgrid">
+    <!-- A: Чертёж -->
+    <section class="v">
+      <div class="lbl">A. Медицинский чертёж<small>Тонкие линии, как в учебнике, с подписями частей глаза</small></div>
+      <div class="art" style="background:#F6F8FC">
+        <svg viewBox="0 0 480 320" role="img" aria-label="Глаз в разрезе: лоскут роговицы отогнут, лазер меняет её форму">
+          <g fill="none" stroke="#0F3485" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M318 92 A122 122 0 1 0 318 228"/>
+            <path d="M318 92 Q384 160 318 228"/>
+            <path d="M311 108 L311 138 M311 182 L311 212" stroke-width="3"/>
+            <ellipse cx="292" cy="160" rx="13" ry="36"/>
+            <path d="M318 92 Q368 120 372 150" stroke-dasharray="0"/>
+            <path d="M98 150 L52 140 M98 170 L52 180"/>
+            <path d="M120 120 Q160 90 200 104 M130 210 Q170 236 214 220" stroke="#6D8ED8" stroke-width="1.5"/>
+          </g>
+          <!-- лоскут отогнут -->
+          <path d="M318 92 Q352 70 360 40" fill="none" stroke="#0F3485" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          <!-- лазер -->
+          <g stroke="#5FB1E3" stroke-width="2" stroke-linecap="round">
+            <path d="M462 112 L370 146"/><path d="M462 160 L374 160"/><path d="M462 208 L370 174"/>
+          </g>
+          <path d="M366 140 Q374 160 366 180" fill="none" stroke="#5FB1E3" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+          <g font-family="Onest, sans-serif" font-size="13" fill="#4565B8">
+            <text x="364" y="34">лоскут</text>
+            <text x="404" y="100">лазер</text>
+            <text x="222" y="78">хрусталик</text>
+            <line x1="262" y1="84" x2="288" y2="122" stroke="#4565B8"/>
+            <text x="10" y="232">зрительный нерв</text>
+            <text x="370" y="250">роговица</text>
+            <line x1="370" y1="240" x2="352" y2="196" stroke="#4565B8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      <div class="cap"><span class="n">3</span><div><b>Лазер меняет форму роговицы</b><span>Так исправляют близорукость, дальнозоркость и астигматизм.</span></div></div>
+    </section>
+
+    <!-- B: Мягкая заливка -->
+    <section class="v">
+      <div class="lbl">B. Мягкие цветные формы<small>Заливки в цветах клиники, без мелких деталей — проще и дружелюбнее</small></div>
+      <div class="art" style="background:#EEF1F8">
+        <svg viewBox="0 0 480 320" role="img" aria-label="Глаз сбоку: лоскут роговицы отогнут, лазер меняет её форму">
+          <circle cx="210" cy="160" r="124" fill="#fff"/>
+          <circle cx="210" cy="160" r="104" fill="#E3F2FB"/>
+          <path d="M90 148 Q68 160 44 150 L44 170 Q68 180 90 172 Z" fill="#DCE2EF"/>
+          <path d="M310 88 Q392 160 310 232 Q334 160 310 88 Z" fill="#5FB1E3" opacity=".35"/>
+          <rect x="300" y="104" width="10" height="34" rx="5" fill="#0F3485"/>
+          <rect x="300" y="182" width="10" height="34" rx="5" fill="#0F3485"/>
+          <ellipse cx="282" cy="160" rx="16" ry="38" fill="#fff" stroke="#6D8ED8" stroke-width="2"/>
+          <path d="M310 88 Q344 64 354 34 Q360 30 364 36 Q354 72 318 96 Z" fill="#5FB1E3"/>
+          <path d="M470 100 L372 150 L372 170 L470 220 Z" fill="#5FB1E3" opacity=".22"/>
+          <circle cx="370" cy="160" r="9" fill="#5FB1E3"/>
+          <circle cx="370" cy="160" r="18" fill="#5FB1E3" opacity=".25"/>
+        </svg>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      <div class="cap"><span class="n">3</span><div><b>Лазер меняет форму роговицы</b><span>Так исправляют близорукость, дальнозоркость и астигматизм.</span></div></div>
+    </section>
+
+    <!-- C: Анфас на тёмном -->
+    <section class="v">
+      <div class="lbl">C. Глаз крупно, взгляд в лицо<small>Тёмный фон как в шапке сайта, светящийся лазер — эффектнее, но меньше видно «как внутри»</small></div>
+      <div class="art" style="background:#0F3485">
+        <svg viewBox="0 0 480 320" role="img" aria-label="Глаз крупным планом: лазерная разметка поверх зрачка">
+          <path d="M40 160 Q240 20 440 160 Q240 300 40 160 Z" fill="#fff" opacity=".96"/>
+          <circle cx="240" cy="160" r="92" fill="#4565B8"/>
+          <g stroke="#6D8ED8" stroke-width="2" opacity=".9">
+            <path d="M240 68 L240 100 M240 220 L240 252 M148 160 L180 160 M300 160 L332 160 M175 95 L197 117 M283 203 L305 225 M305 95 L283 117 M197 203 L175 225"/>
+          </g>
+          <circle cx="240" cy="160" r="44" fill="#082569"/>
+          <circle cx="222" cy="140" r="9" fill="#fff" opacity=".8"/>
+          <circle cx="240" cy="160" r="70" fill="none" stroke="#5FB1E3" stroke-width="2" stroke-dasharray="6 6"/>
+          <g fill="#5FB1E3">
+            <circle cx="240" cy="160" r="4"/><circle cx="216" cy="160" r="3"/><circle cx="264" cy="160" r="3"/><circle cx="240" cy="136" r="3"/><circle cx="240" cy="184" r="3"/>
+            <circle cx="223" cy="143" r="2.5"/><circle cx="257" cy="143" r="2.5"/><circle cx="223" cy="177" r="2.5"/><circle cx="257" cy="177" r="2.5"/>
+          </g>
+          <circle cx="240" cy="160" r="30" fill="#5FB1E3" opacity=".18"/>
+          <path d="M40 160 Q240 20 440 160" fill="none" stroke="#082569" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      <div class="cap"><span class="n">3</span><div><b>Лазер меняет форму роговицы</b><span>Так исправляют близорукость, дальнозоркость и астигматизм.</span></div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
