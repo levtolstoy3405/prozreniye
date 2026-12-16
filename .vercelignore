@@ -6,3 +6,10 @@ sait/src
 sait/partials
 sait/build.py
 README.md
+.env
+.env.*
+.git
+docs
+sait/blizko/src
+sait/blizko/partials
+sait/blizko/build.py
