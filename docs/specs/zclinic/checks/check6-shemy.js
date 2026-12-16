@@ -42,11 +42,12 @@ const PAGES = {
           await pg.waitForTimeout(500);
           const st = await op.evaluate((e) => {
             const art = e.querySelector('.op__art').getBoundingClientRect();
-            const on = [...e.querySelectorAll('.op__art svg')].findIndex((s) => s.classList.contains('is-on'));
+            const n = String(+e.dataset.cur), parts = [...e.querySelectorAll('.op__art [data-on]')];
+            const on = parts.length && parts.every((g) => g.classList.contains('show') === g.dataset.on.split(' ').includes(n)) && parts.some((g) => g.classList.contains('show')) ? +n - 1 : -1;
             return { cur: +e.dataset.cur, on, num: e.querySelector('.op__num b').textContent.trim(), top: art.top, bottom: art.bottom };
           });
           seen.push(st.cur);
-          if (st.on !== i || st.num !== String(i + 1)) bad(`${p}: на шаге ${i + 1} показан рисунок ${st.on + 1}, номер ${st.num}`);
+          if (st.on !== i || st.num !== String(i + 1)) bad(`${p}: на шаге ${i + 1} детали рисунка не совпадают с шагом (cur ${st.cur}), номер ${st.num}`);
           if (st.top < 0 || st.bottom > 900) bad(`${p}: на шаге ${i + 1} рисунок не на экране (top ${Math.round(st.top)}, bottom ${Math.round(st.bottom)})`);
           if (i === 2) await pg.screenshot({ path: path.join(shots, `${p.replace('.html', '')}-1440-shag3.png`) });
         }
