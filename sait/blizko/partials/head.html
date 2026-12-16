@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blizko.css?v={{VER}}">{{EXTRA_CSS}}
+<script>try{if(localStorage.getItem("prozrenie-big")==="1")document.documentElement.classList.add("big")}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+
+<div class="top">
+  <div class="wrap">
+    <span class="i"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" aria-hidden="true"><path d="M8 17s6-5.3 6-10A6 6 0 0 0 2 7c0 4.7 6 10 6 10Z" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="7" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>Махачкала, проспект Имама Шамиля, 18д</span>
+    <span class="i"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="7.2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 4.5v4l2.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Пн–Сб 9:00–19:00, Вс 10:00–18:00</span>
+    <div class="r">
+      <a class="msg" href="https://wa.me/79896608788" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><img src="img/whatsapp.svg" alt=""></a>
+      <a class="tel" href="tel:+79896608788">+7 (989) 660-87-88</a>
+    </div>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Прозрение — глазная клиника, на главную">
+      <img class="eye" src="img/logo-eye.png" alt="" width="172" height="100">
+      <img class="txt" src="img/logo-txt.png" alt="" width="172" height="45">
+    </a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="o-klinike.html"{{CUR:about}}>О клинике</a>
+      <a href="index.html#uslugi"{{CUR:uslugi}}>Услуги</a>
+      <a href="ceny.html"{{CUR:ceny}}>Цены</a>
+      <a href="vrachi.html"{{CUR:vrachi}}>Специалисты</a>
+      <a href="otzyvy.html"{{CUR:otzyvy}}>Отзывы</a>
+      <a href="o-klinike.html#kontakty">Контакты</a>
+    </nav>
+    <div class="act">
+      <a class="btn btn-berry" href="#zapis">Записаться на приём</a>
+      <a class="icon-btn m-tel" href="tel:+79896608788" aria-label="Позвонить в клинику"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></a>
+      <button class="icon-btn a11y" id="a11y" type="button" aria-pressed="false" title="Крупный текст" aria-label="Крупный текст для слабовидящих"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><path d="M1.5 8S5.5 1.5 13 1.5 24.5 8 24.5 8 20.5 14.5 13 14.5 1.5 8 1.5 8Z" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="8" r="3.4" fill="currentColor"/></svg></button>
+      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M7 13h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+

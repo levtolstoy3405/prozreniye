@@ -1,0 +1,34 @@
+<section id="zapis">
+  <div class="wrap">
+    <div class="book">
+      <div class="side">
+        <h2>{{BOOK_TITLE}}</h2>
+        <p>Оставьте номер, и администратор перезвонит в рабочее время, подберёт удобный день и расскажет, как подготовиться.</p>
+        <dl>
+          <div><dt>Телефон</dt><dd><a href="tel:+79896608788">+7 (989) 660-87-88</a></dd></div>
+          <div><dt>Адрес</dt><dd>Махачкала, проспект Имама Шамиля, 18д</dd></div>
+          <div><dt>Часы работы</dt><dd>Пн–Сб 9:00–19:00, Вс 10:00–18:00</dd></div>
+        </dl>
+        <a class="btn btn-ghost wa" href="https://wa.me/79896608788" target="_blank" rel="noopener"><img src="img/whatsapp.svg" alt="" width="24" height="24">Написать в WhatsApp</a>
+      </div>
+      <form id="form" novalidate>
+        <div class="f2">
+          <div class="fld"><label for="f-name">Имя</label><input id="f-name" name="name" required autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться" aria-describedby="e-name"><span class="ferr" id="e-name" aria-live="polite"></span></div>
+          <div class="fld"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" maxlength="18" placeholder="+7 (___) ___-__-__" aria-describedby="e-phone"><span class="ferr" id="e-phone" aria-live="polite"></span></div>
+        </div>
+        <div class="f2">
+          <label class="fld">Услуга<select name="service"><option value="unknown">Нужна консультация</option><option value="diag">Диагностика зрения</option><option value="lkz">Лазерная коррекция</option><option value="cat">Хирургия катаракты</option><option value="kids">Детская офтальмология</option><option value="retina">Лечение сетчатки</option></select></label>
+          <label class="fld">Врач<select name="doc" id="doc"><option value="any">Любой свободный</option><option value="aliev">Алиев А. А.-Г.</option><option value="nurudinov">Нурудинов М. М.</option><option value="zakieva">Закиева С. И.</option><option value="abdulaev">Абдулаев А. Б.</option><option value="kazieva">Казиева А. Г.</option></select></label>
+        </div>
+        <label class="fld"><span>Что беспокоит <span class="opt">(необязательно)</span></span><textarea name="msg" maxlength="500" placeholder="Например: стал хуже видеть вдаль"></textarea></label>
+        <div><label class="agree"><input type="checkbox" name="agree" required aria-describedby="e-agree"><span>Согласен на обработку персональных данных по <a href="politika.html" target="_blank">политике клиники</a></span></label><span class="ferr" id="e-agree" aria-live="polite"></span></div>
+        <div class="send">
+          <button class="btn btn-berry" type="submit">Записаться на приём</button>
+          <small>Перезвоним в рабочее время</small>
+        </div>
+        <div class="ok" role="status" tabindex="-1"><b>Спасибо, заявка принята.</b> Администратор перезвонит в рабочее время. <br><small>Демо-версия: на этой странице заявка никуда не отправляется.</small></div>
+      </form>
+    </div>
+  </div>
+</section>
+
