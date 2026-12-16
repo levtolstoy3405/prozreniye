@@ -5,3 +5,4 @@ _frame.html
 __pycache__/
 .vercel
 .env*
+docs/specs/zclinic/shots/
