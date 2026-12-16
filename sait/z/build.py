@@ -3,6 +3,7 @@
 
 Первая строка исходника: <!-- Заголовок вкладки | описание | раздел меню -->
   раздел меню: home, uslugi, about, vrachi, ceny, otzyvy (подсвечивается в шапке)
+  4-е поле (необязательно): услуга, заранее выбранная в форме записи внизу страницы
 Дальше разметка страницы, начиная с <main id="main">.
 Шапка, блок записи, подвал добавляются сами. Запуск: python3 -I build.py"""
 import hashlib, pathlib, re
@@ -13,11 +14,15 @@ VER = hashlib.md5(b''.join(f.read_bytes() for f in (root / 'z.css', root / 'z.js
 
 for src in sorted((root / 'src').glob('*.html')):
     meta, body = src.read_text().split('\n', 1)
-    parts = [x.strip() for x in meta.strip()[4:-3].split('|')] + ['', '']
-    title, desc, active = parts[:3]
+    parts = [x.strip() for x in meta.strip()[4:-3].split('|')] + ['', '', '']
+    title, desc, active, usl = parts[:4]
     head = P['head'].replace('{{TITLE}}', title).replace('{{DESC}}', desc)
     head = re.sub(r'\{\{CUR:(\w+)\}\}', lambda m: ' aria-current="page"' if m.group(1) == active else '', head)
-    html = (head + '\n' + body + P['footer']).replace('{{VER}}', VER)
+    foot = P['footer']
+    if usl:
+        assert f'<option>{usl}</option>' in foot, f'{src.name}: нет услуги «{usl}» в форме записи'
+        foot = foot.replace(f'<option>{usl}</option>', f'<option selected>{usl}</option>')
+    html = (head + '\n' + body + foot).replace('{{VER}}', VER)
     left = re.findall(r'\{\{[^}]*\}\}', html)
     assert not left, f'{src.name}: не заменено {left}'
     (root / src.name).write_text(html)
