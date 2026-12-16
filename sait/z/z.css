@@ -614,3 +614,139 @@ a.tcard:hover { transform: translateY(-4px); }
 .rail__nav[hidden] { display: none; }
 .tcard__ph--all { display: grid; place-items: center; background: var(--sky-200); }
 .tcard__all { font-size: var(--fs-h2); font-weight: 400; text-transform: uppercase; color: var(--navy-700); }
+
+/* ======================================================================
+   Страницы услуг (этап 3, шаблон Т3 «флагманская услуга»): лазерная коррекция, катаракта.
+   Зелёные аккордеоны Z → голубой --sky-200, строки «параметр — значение» — светлее.
+   ====================================================================== */
+.shero { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.shero__t { font-size: var(--fs-h1); line-height: 1.15; font-weight: 500; text-transform: uppercase; }
+.shero__p { margin-top: 22px; max-width: 560px; font-size: 18px; line-height: 1.4; font-weight: 300; }
+.shero__btns { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.shero__ph { width: 100%; height: 560px; object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: var(--r-card); background: var(--navy-900); }
+
+/* круг «+ / −» у раскрывающихся строк */
+.pm { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+.pm::before, .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.6px; margin: -.8px 0 0 -7px; background: var(--ink); transition: transform .25s var(--ease-out); }
+.pm::after { transform: rotate(90deg); }
+details[open] > summary .pm::after { transform: rotate(0deg); }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+
+/* «Связанные услуги» */
+.rel { margin-top: var(--section); }
+.rel__h { margin-top: 20px; text-align: center; font-size: var(--fs-h2); line-height: 1.2; font-weight: 400; text-transform: uppercase; }
+.rel__box { margin-top: 34px; border-radius: var(--r-card); background: var(--sky-200); padding: 0 26px 14px; }
+.rel__sum { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; font-size: var(--fs-h3s); font-weight: 400; text-transform: uppercase; }
+.rel__list { border-top: 1px solid rgba(15, 52, 133, .14); }
+.rel__list li + li { border-top: 1px solid rgba(15, 52, 133, .14); }
+.rel__list a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 4px; font-size: 15px; font-weight: 400; }
+.rel__list a:hover { color: var(--navy-700); }
+.rel__arr { color: var(--navy-700); transition: transform .2s ease; }
+.rel__list a:hover .rel__arr { transform: translate(2px, -2px); }
+
+/* «Главное о процедуре» и вопросы: голубые раскрывающиеся карточки */
+.acc { margin-top: var(--section); }
+.acc__i, .faq__list details { margin-top: 14px; border-radius: var(--r-card); background: var(--sky-200); }
+.acc .kicker + .acc__i { margin-top: 22px; }
+.acc__sum, .faq__list summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; font-size: var(--fs-h3); line-height: 1.2; font-weight: 400; text-transform: uppercase; }
+.acc__sum:hover .pm, .faq__list summary:hover .pm { box-shadow: 0 0 0 4px rgba(255, 255, 255, .5); }
+.acc__body { padding: 0 26px 30px; max-width: 1200px; font-weight: 400; line-height: 1.5; }
+.acc__body > * + * { margin-top: 14px; }
+.acc__lead { font-weight: 500; }
+.acc__body .pill { margin-top: 24px; background: #fff; color: var(--ink); text-transform: none; font-size: 15px; font-weight: 500; }
+.kv { display: grid; gap: 8px; }
+.kv__r { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; padding: 12px 14px; border-radius: var(--r-field); background: rgba(255, 255, 255, .55); font-size: 15px; }
+.kv dt { font-weight: 500; }
+.kv dd { margin: 0; font-weight: 300; }
+.dots li { position: relative; padding-left: 20px; }
+.dots li + li { margin-top: 6px; }
+.dots li::before { content: ""; position: absolute; left: 3px; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--navy-700); }
+
+/* видео */
+.vid { margin-top: var(--section); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.vid__txt .pill { margin-top: 30px; }
+.vid__ph { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; background: var(--navy-900); }
+.vid__ph img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s var(--ease-out); }
+.vid__ph:hover img { transform: scale(1.03); }
+.vid__play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--sky-500); box-shadow: var(--sh-float); }
+.vid__play::before { content: ""; position: absolute; left: 31px; top: 25px; border-style: solid; border-width: 13px 0 13px 20px; border-color: transparent transparent transparent var(--navy-900); }
+
+/* этапы */
+.steps { margin-top: var(--section); }
+.steps__t, .faq__t { margin: 20px auto 0; max-width: 920px; text-wrap: balance; text-align: center; font-size: var(--fs-h1); line-height: 1.15; font-weight: 400; text-transform: uppercase; }
+.steps__p, .faq__p { margin: 18px auto 0; max-width: 900px; text-align: center; font-weight: 400; color: var(--muted); }
+.steps__grid { margin-top: 50px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.steps__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.step { display: flex; flex-direction: column; min-height: 220px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.step__n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sky-200); color: var(--navy-900); font-weight: 500; font-size: 15px; }
+.step__t { margin-top: 26px; font-size: var(--fs-h3s); line-height: 1.25; font-weight: 400; text-transform: uppercase; }
+.step__p { margin-top: 12px; font-size: 15px; line-height: 1.45; font-weight: 300; color: var(--muted); }
+.step__d { margin-top: auto; padding-top: 18px; font-size: var(--fs-small); font-weight: 500; color: var(--navy-700); }
+
+/* карточка врача на странице услуги */
+.doctor__kick { font-size: var(--fs-small); font-weight: 400; margin-bottom: 12px; }
+.doctor__txt b { font-weight: 500; }
+
+/* восстановление: шкала */
+.recov { margin-top: var(--section); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; align-items: start; }
+.recov__txt .pill { margin-top: 30px; }
+.tl { position: relative; padding-left: 28px; }
+.tl::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--sky-500); }
+.tl__i { position: relative; }
+.tl__i + .tl__i { margin-top: 28px; }
+.tl__i::before { content: ""; position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--sky-500); box-shadow: 0 0 0 4px var(--bg); }
+.tl__t { font-size: var(--fs-h3s); font-weight: 500; text-transform: uppercase; }
+.tl__i p { margin-top: 8px; font-size: 15px; line-height: 1.45; font-weight: 300; color: var(--muted); }
+
+/* частые вопросы */
+.faq { margin-top: var(--section); }
+.faq__list { margin-top: 40px; }
+.faq__list details p { padding: 0 26px 24px; max-width: 1100px; font-weight: 400; line-height: 1.5; }
+.faq__list summary { font-size: var(--fs-h3s); }
+.ilink { color: var(--navy-700); text-decoration: underline; text-underline-offset: 3px; }
+
+/* цены линз */
+.prices { margin-top: var(--section); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 50px; align-items: start; }
+.prices__txt .pill { margin-top: 30px; }
+.ptable { width: 100%; border-collapse: collapse; border-radius: var(--r-card); overflow: hidden; background: var(--surface); font-size: 16px; }
+.ptable thead th { padding: 16px 24px; background: var(--sky-200); text-align: left; font-size: var(--fs-small); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+.ptable thead th:last-child, .ptable td { text-align: right; white-space: nowrap; }
+.ptable tbody th, .ptable td { padding: 15px 24px; border-top: 1px solid var(--line); }
+.ptable tbody th { text-align: left; font-weight: 400; }
+.ptable td { font-weight: 500; color: var(--navy-900); }
+
+@media (max-width: 1100px) {
+  .shero__ph { height: 440px; }
+  .steps__grid, .steps__grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vid, .recov, .prices { grid-template-columns: 1fr; gap: 34px; }
+  .kv__r { grid-template-columns: 220px minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .shero { grid-template-columns: 1fr; gap: 28px; }
+  .shero__p { font-size: 16px; }
+  .shero__btns { flex-direction: column; }
+  .shero__btns .pill { width: 100%; }
+  .shero__ph { height: 300px; }
+  .rel__box { padding: 0 18px 8px; }
+  .acc__sum, .faq__list summary { padding: 18px; font-size: 17px; }
+  .acc__body { padding: 0 18px 24px; }
+  .acc__body .pill { width: 100%; }
+  .kv__r { grid-template-columns: 1fr; gap: 4px; }
+  .steps__grid, .steps__grid--4 { grid-template-columns: 1fr; }
+  .step { min-height: 0; }
+  .faq__list details p { padding: 0 18px 20px; }
+  .vid__txt .pill, .recov__txt .pill, .prices__txt .pill { width: 100%; }
+  .ptable { font-size: 15px; }
+  .ptable thead th, .ptable tbody th, .ptable td { padding: 13px 14px; }
+  .ptable tbody th { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm::before, .pm::after, .vid__ph img, .rel__arr { transition: none; }
+}
+/* правки по ревизору дизайна этапа 3 */
+summary:focus-visible { outline-offset: -3px; border-radius: var(--r-card); }
+.rel__list, .rel__list li + li { border-color: var(--line); }
+/* линия шкалы — отрезками между точками, обрывается на последней */
+.tl::before { content: none; }
+.tl__i:not(:last-child)::after { content: ""; position: absolute; left: -22px; top: 11px; bottom: -39px; width: 2px; background: var(--sky-500); }
