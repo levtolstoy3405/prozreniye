@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="blizko.css?v=7">
+<link rel="stylesheet" href="blizko.css?v=10">
 <script>try{if(localStorage.getItem("prozrenie-big")==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 </head>
 <body>
@@ -51,23 +51,23 @@
 <main id="main">
 
 <section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Глазная клиника в Махачкале</span>
-      <h1>Помогаем видеть этот мир лучше</h1>
-      <p class="lead">Проверяем зрение, лечим катаракту, делаем лазерную коррекцию и занимаемся с детьми.</p>
-      <div class="cta">
-        <a class="btn btn-berry" href="#zapis">Записаться на приём</a>
+  <div class="hero-frame">
+    <img src="img/reception.jpg" alt="Ресепшен клиники «Прозрение» с логотипом на стене" width="1086" height="1448" fetchpriority="high">
+    <div class="hero-over">
+      <div>
+        <span class="eyebrow">Глазная клиника в Махачкале</span>
+        <h1>Помогаем видеть этот мир лучше</h1>
+        <p class="lead">Проверяем зрение, лечим катаракту, делаем лазерную коррекцию и занимаемся с детьми.</p>
       </div>
-      <div class="stats">
-        <div class="stat"><img src="img/icon-stat-3.svg" alt=""><b>23 700</b><span>операций на катаракте</span></div>
-        <div class="stat"><img src="img/icon-stat-2.svg" alt=""><b>12 500</b><span>лазерных коррекций зрения</span></div>
-        <div class="stat"><img src="img/icon-stat-1.svg" alt=""><b>23 года</b><span>стаж ведущего хирурга</span></div>
-      </div>
+      <div class="cta"><a class="btn btn-berry" href="#zapis">Записаться на приём</a></div>
     </div>
-    <div class="hero-pic">
-      <div class="ph"><img src="img/reception.jpg" alt="Ресепшен клиники «Прозрение» с логотипом на стене" width="1086" height="1448" fetchpriority="high"></div>
-      <div class="badge" aria-label="Клинике 10 лет"><b>10</b><span>лет работаем</span></div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><img src="img/logo-eye.png" alt=""><b>10 лет</b><span>работаем в Махачкале</span></div>
+      <div class="stat"><img src="img/icon-stat-3.svg" alt=""><b>23 700</b><span>операций на катаракте</span></div>
+      <div class="stat"><img src="img/icon-stat-2.svg" alt=""><b>12 500</b><span>лазерных коррекций зрения</span></div>
+      <div class="stat"><img src="img/icon-stat-1.svg" alt=""><b>23 года</b><span>стаж ведущего хирурга</span></div>
     </div>
   </div>
 </section>
@@ -189,13 +189,16 @@
 </section>
 
 <section class="sec">
-  <div class="wrap eq">
-    <div class="intro">
-      <div class="mark" aria-hidden="true"></div>
-      <h2>Современное оборудование</h2>
-      <p>Глаза требуют бережного обращения. Поэтому мы работаем только на диагностическом и хирургическом оборудовании мирового уровня: оно показывает мельчайшие детали и позволяет действовать с ювелирной точностью.</p>
-      <a class="btn btn-line" href="https://prozrenie-clinic.ru/equipments">Всё оборудование</a>
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <div class="mark" aria-hidden="true"></div>
+        <h2>Современное оборудование</h2>
+        <p>Глаза требуют бережного обращения. Поэтому работаем только на оборудовании мирового уровня: оно показывает мельчайшие детали и позволяет действовать с ювелирной точностью.</p>
+      </div>
+      <a class="more" href="https://prozrenie-clinic.ru/equipments">Всё оборудование</a>
     </div>
+    <div class="eq">
     <article>
       <div class="ph"><img src="img/eq-allegretto.jpg" alt="Эксимерный лазер ALLEGRETTO" loading="lazy"></div>
       <h3>Эксимерный лазер ALLEGRETTO</h3>
@@ -206,6 +209,7 @@
       <h3>Автоклав</h3>
       <p>Стерилизует инструменты паром под давлением, чтобы каждая операция проходила в чистых условиях.</p>
     </article>
+  </div>
   </div>
 </section>
 
