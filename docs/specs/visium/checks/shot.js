@@ -20,6 +20,8 @@ const [out = '.', sel = '', ws = '375,768,1024,1280,1440', pg = 'index.html'] = 
     // прогрузить ленивые картинки
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
     await page.waitForLoadState('networkidle');
+    await page.evaluate(() => Promise.all([...document.images].filter((i) => i.offsetParent !== null && !i.complete).map((i) => { i.loading = 'eager'; return new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }); })));
+    await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
     // на длинном снимке закреплённая шапка и ссылка «К содержимому» не должны висеть посреди страницы
     await page.addStyleTag({ content: '.hdr{position:absolute!important}.skip{display:none!important}' });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

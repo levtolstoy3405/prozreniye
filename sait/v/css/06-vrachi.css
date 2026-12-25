@@ -1,0 +1,26 @@
+/* Врачи: тёмный блок, 4 карточки по линиям сетки */
+.vrachi { padding-bottom: 32px; }
+.vrachi__grid { border-top: 1px solid var(--rule); }
+.vrachi__grid li { padding: 16px var(--col-pad) 48px; border-left: 1px solid var(--rule); }
+.vrachi__grid li:first-child { border-left: 0; padding-left: var(--pad); }
+.vrachi__grid li:last-child { padding-right: var(--pad); }
+.doc { display: block; }
+.doc__ph { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 16px; background: #E9EEF5; }
+/* вырезанные портреты прижаты к низу и чуть ниже рамки: голова не упирается в край, мелкие файлы меньше растягиваются */
+.doc__ph img { position: absolute; left: 0; bottom: 0; width: 100%; height: 92%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 100%; transition: transform .4s var(--ease); }
+.doc__ph--full img { height: 100%; }
+.doc:hover .doc__ph img { transform: scale(1.03); }
+.doc__name { display: block; margin-bottom: 8px; font-size: var(--fs-h3); line-height: 1.2; text-decoration: underline 1px transparent; text-underline-offset: 5px; transition: text-decoration-color .16s ease; }
+.doc:hover .doc__name { text-decoration-color: currentColor; }
+.doc__meta { display: block; font-size: var(--fs-small); color: var(--fg2); }
+/* крайние ячейки уже средних (у них поле страницы), а рамки фото должны быть одной высоты — иначе ФИО стоят на разных уровнях */
+@media (min-width: 1101px) { .doc__ph { aspect-ratio: auto; height: calc((25vw - var(--pad) - var(--col-pad)) * 1.25); } }
+.vrachi__all { border-top: 1px solid var(--rule); padding: 16px var(--pad); }
+
+@media (max-width: 1100px) {
+  .vrachi__grid { grid-template-columns: repeat(2, 1fr); }
+  .vrachi__grid li { padding-bottom: 32px; }
+  .vrachi__grid li:nth-child(odd) { border-left: 0; padding-left: var(--pad); }
+  .vrachi__grid li:nth-child(even) { padding-right: var(--pad); }
+  .vrachi__grid li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}

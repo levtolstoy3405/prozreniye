@@ -1,0 +1,36 @@
+/* Оборудование: белый блок, главный прибор в колонках 2–3, три прибора в колонке 4 */
+.oborud__lead { grid-column: 2 / 4; grid-row: 1; padding-inline: var(--col-pad); }
+.oborud__lead img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; padding: 24px; border: 1px solid var(--rule); }
+.oborud__lead h3 { margin-top: 24px; font-size: var(--fs-h3); line-height: 1.25; font-weight: 400; }
+.oborud__lead p { margin-top: 8px; font-size: var(--fs-small); color: var(--fg2); }
+.oborud__list { grid-column: 4; grid-row: 1; padding-inline: var(--col-pad) var(--pad); }
+.oborud__list li { display: grid; grid-template-columns: clamp(64px, 5.8vw, 96px) minmax(0, 1fr); gap: 16px; align-items: start; padding-block: 24px; border-top: 1px solid var(--rule); }
+.oborud__list li:first-child { border-top: 0; padding-top: 0; }
+.oborud__list li:last-child { padding-bottom: 0; }
+.oborud__list img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; padding: 4px; border: 1px solid var(--rule); }
+.oborud__list h3 { font-size: var(--fs-body); line-height: 1.3; font-weight: 400; overflow-wrap: break-word; }
+.oborud__list p { margin-top: 8px; font-size: var(--fs-small); line-height: 1.4; color: var(--fg2); }
+.oborud__all { grid-column: 1; grid-row: 1; align-self: end; padding-inline: var(--pad) var(--col-pad); }
+/* подчёркнутая ссылка встаёт вровень с низом соседних колонок */
+.oborud__all .more { margin-bottom: -12px; }
+
+@media (max-width: 1279px) and (min-width: 1101px) {
+  .oborud__list li { gap: 12px; }
+}
+@media (max-width: 1100px) {
+  .oborud__body { display: block; padding-inline: var(--pad); }
+  .oborud__lead, .oborud__list, .oborud__all { padding-inline: 0; }
+  .oborud__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .oborud__list li, .oborud__list li:first-child, .oborud__list li:last-child { display: block; padding: 24px 0 0; border-top: 1px solid var(--rule); }
+  .oborud__list img { margin-bottom: 16px; }
+  .oborud__all { margin-top: 32px; }
+  .oborud__all .more { margin-bottom: 0; }
+}
+@media (max-width: 720px) {
+  .oborud__lead img { padding: 8px; }
+  .oborud__lead h3 { margin-top: 16px; }
+  .oborud__list { display: block; margin-top: 32px; }
+  .oborud__list li, .oborud__list li:first-child, .oborud__list li:last-child { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 20px 0; }
+  .oborud__list img { margin: 0; }
+  .oborud__all { margin-top: 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+}

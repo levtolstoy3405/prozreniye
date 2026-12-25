@@ -1,0 +1,33 @@
+/* Запись: цветной блок, контакты в колонке 2, форма в колонках 3–4 */
+.zapis__contacts { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; padding-inline: var(--col-pad); font-size: var(--fs-small); color: var(--fg2); }
+/* кегль следует за шириной колонки, чтобы номер не переносился */
+.zapis__tel { display: inline-block; padding-block: 4px; font-size: clamp(24px, 2.35vw, 34px); line-height: 1.1; white-space: nowrap; color: var(--fg); }
+.zapis__contacts .more { margin: 8px 0 16px; }
+.zapis__contacts p + p { margin-top: 8px; }
+.zapis__form { grid-column: 3 / -1; padding-inline: var(--col-pad) var(--pad); }
+.zapis__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.zapis__l { display: block; margin-bottom: 8px; font-size: var(--fs-tag); color: var(--fg2); }
+.zapis__form input, .zapis__form select { width: 100%; height: 56px; padding: 0 16px; font-size: 18px; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, .45); border-radius: var(--r); }
+.zapis__form input::placeholder { color: var(--fg2); }
+.zapis__form input:focus, .zapis__form select:focus { border-color: #fff; }
+.zapis__form input[aria-invalid="true"] { border-color: #FFD3DA; }
+.zapis__sel { display: block; position: relative; }
+.zapis__sel select { appearance: none; padding-right: 48px; text-overflow: ellipsis; cursor: pointer; }
+.zapis__sel::after { content: ""; position: absolute; right: 20px; top: 22px; width: 8px; height: 8px; border: solid #fff; border-width: 0 1px 1px 0; transform: rotate(45deg); pointer-events: none; }
+.zapis__form option { color: var(--ink); background: var(--white); }
+.zapis__st:not(:empty) { margin-top: 16px; font-size: var(--fs-small); }
+/* подложка: на световом пятне фона розовый текст не добирает контраст 4.5:1 */
+.zapis__st.is-err { padding: 12px 16px; color: #FFD3DA; background: var(--navy-900); border-radius: var(--r); }
+.zapis__note { margin-top: 16px; font-size: 14px; color: var(--fg2); }
+.zapis__note a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .zapis__body { display: block; padding-inline: var(--pad); }
+  .zapis__contacts, .zapis__form { padding-inline: 0; }
+  .zapis__tel { font-size: 34px; }
+  .zapis__form { margin-top: 40px; }
+}
+@media (max-width: 720px) {
+  .zapis__tel { padding-block: 8px; font-size: 28px; }
+  .zapis__fields { grid-template-columns: 1fr; }
+}

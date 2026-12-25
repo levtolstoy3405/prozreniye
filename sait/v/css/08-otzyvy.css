@@ -1,0 +1,23 @@
+/* Отзывы: светлый блок, три видео справа от рельса, ссылка внизу рельса */
+.otzyvy__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
+.otzyvy__list, .otzyvy__all { grid-row: 1; }
+.otzyvy__all { align-self: end; }
+.video { display: block; }
+.video__ph { position: relative; display: block; overflow: hidden; margin-bottom: 16px; }
+.video__ph img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .4s var(--ease); }
+.video:hover img { transform: scale(1.03); }
+.video__play { position: absolute; left: 0; bottom: 0; width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--r); background: var(--sky-500); transition: background-color .16s ease; }
+.video__play::before { content: ""; margin-left: 3px; border-left: 14px solid var(--navy-900); border-block: 8px solid transparent; }
+.video:hover .video__play { background: var(--sky-400); }
+.video__name, .video__txt { display: block; }
+.video__name { margin-bottom: 4px; font-size: var(--fs-lead); line-height: 1.25; }
+.video__txt { max-width: 24em; font-size: var(--fs-small); color: var(--fg2); }
+
+@media (max-width: 1100px) {
+  .otzyvy__body { display: block; padding-inline: var(--pad); }
+  .otzyvy__list, .otzyvy__all { padding-inline: 0; }
+  .otzyvy__all { margin-top: 24px; }
+}
+@media (max-width: 720px) {
+  .otzyvy__list { grid-template-columns: 1fr; gap: 32px; }
+}
