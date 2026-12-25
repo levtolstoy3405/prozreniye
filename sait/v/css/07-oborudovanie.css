@@ -20,6 +20,7 @@
 @media (max-width: 1100px) {
   .oborud__body { display: block; padding-inline: var(--pad); }
   .oborud__lead, .oborud__list, .oborud__all { padding-inline: 0; }
+  .oborud__lead img { max-height: 420px; }
   .oborud__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
   .oborud__list li, .oborud__list li:first-child, .oborud__list li:last-child { display: block; padding: 24px 0 0; border-top: 1px solid var(--rule); }
   .oborud__list img { margin-bottom: 16px; }

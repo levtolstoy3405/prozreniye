@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className = 'js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Глазная клиника «Прозрение» в Махачкале — лазерная коррекция, катаракта, диагностика</title>
@@ -9,7 +10,9 @@
 <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/logo-eye.png" type="image/png">
 <link rel="stylesheet" href="fonts/jost.css">
-<link rel="stylesheet" href="v.css?v=f8fbd1f7">
+<link rel="stylesheet" href="v.css?v=6ac00914">
+<link rel="preload" as="image" href="img/eye-hero.jpg" fetchpriority="high" media="(max-width: 720px), (max-resolution: 1.49dppx) and (max-width: 1699px)">
+<link rel="preload" as="image" href="img/eye-hero-2x.jpg" fetchpriority="high" media="(min-resolution: 1.5dppx) and (min-width: 721px), (min-width: 1700px)">
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -21,12 +24,12 @@
       <img class="logo__txt" src="img/logo-txt.png" alt="" width="172" height="45">
     </a>
     <nav class="nav" aria-label="Основное меню">
-      <a href="#o-klinike">О клинике</a>
-      <a href="#uslugi">Услуги</a>
-      <a href="#vrachi">Врачи</a>
-      <a href="#oborudovanie">Оборудование</a>
-      <a href="#otzyvy">Отзывы</a>
-      <a href="#kontakty">Контакты</a>
+      <a href="index.html#o-klinike" data-nav="o-klinike">О клинике</a>
+      <a href="index.html#uslugi" data-nav="uslugi">Услуги</a>
+      <a href="index.html#vrachi" data-nav="vrachi">Врачи</a>
+      <a href="index.html#oborudovanie" data-nav="oborudovanie">Оборудование</a>
+      <a href="index.html#otzyvy" data-nav="otzyvy">Отзывы</a>
+      <a href="#kontakty" data-nav="kontakty">Контакты</a>
     </nav>
     <div class="hdr__act">
       <a class="hdr__tel" href="tel:+79896608788">+7 (989) 660-87-88</a>
@@ -36,14 +39,14 @@
   </div>
 </header>
 
-<div class="menu" id="menu" hidden>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
   <nav class="menu__nav" aria-label="Меню">
-    <a href="#o-klinike">О клинике</a>
-    <a href="#uslugi">Услуги</a>
-    <a href="#vrachi">Врачи</a>
-    <a href="#oborudovanie">Оборудование</a>
-    <a href="#otzyvy">Отзывы</a>
-    <a href="#kontakty">Контакты</a>
+    <a href="index.html#o-klinike" data-nav="o-klinike">О клинике</a>
+    <a href="index.html#uslugi" data-nav="uslugi">Услуги</a>
+    <a href="index.html#vrachi" data-nav="vrachi">Врачи</a>
+    <a href="index.html#oborudovanie" data-nav="oborudovanie">Оборудование</a>
+    <a href="index.html#otzyvy" data-nav="otzyvy">Отзывы</a>
+    <a href="#kontakty" data-nav="kontakty">Контакты</a>
   </nav>
   <div class="menu__foot">
     <a class="menu__tel" href="tel:+79896608788">+7 (989) 660-87-88</a>
@@ -58,18 +61,18 @@
   <div class="hero__bg" role="img" aria-label="Глаз крупным планом"></div>
   <div class="hero__shade"></div>
   <div class="hero__in shell">
-    <h1 class="hero__t" id="hero-t">Глазная клиника в Махачкале — от&nbsp;диагностики и&nbsp;лазерной коррекции до&nbsp;хирургии катаракты</h1>
+    <h1 class="hero__t" id="hero-t">Глазная клиника в Махачкале&nbsp;— от&nbsp;диагностики и&nbsp;лазерной коррекции до&nbsp;хирургии катаракты</h1>
     <div class="hero__team">
       <p>Наши врачи</p>
       <ul>
-        <li><a href="../z/vrach-aliev.html" aria-label="Алиев Ахмед, офтальмохирург"><img src="img/aliev-big.png" alt="" width="585" height="685"></a></li>
-        <li><a href="../z/vrach-zakieva.html" aria-label="Закиева Сават, лазерный хирург"><img src="img/doc-zakieva.jpg" alt=""></a></li>
-        <li><a href="../z/vrach-nurudinov.html" aria-label="Нурудинов Муса, офтальмохирург"><img src="img/doc-2.png" alt=""></a></li>
-        <li><a href="../z/vrach-kazieva.html" aria-label="Казиева Аминат, офтальмолог"><img src="img/doc-4.png" alt=""></a></li>
+        <li><a href="../z/vrach-aliev.html" aria-label="Алиев Ахмед, офтальмохирург"><img src="img/av-aliev.png" alt="" width="188" height="220"></a></li>
+        <li><a href="../z/vrach-zakieva.html" aria-label="Закиева Сават, лазерный хирург"><img src="img/av-zakieva.jpg" alt="" width="204" height="220"></a></li>
+        <li><a href="../z/vrach-nurudinov.html" aria-label="Нурудинов Муса, офтальмохирург"><img src="img/av-nurudinov.png" alt="" width="204" height="220"></a></li>
+        <li><a href="../z/vrach-kazieva.html" aria-label="Казиева Аминат, офтальмолог"><img src="img/av-kazieva.png" alt="" width="211" height="220"></a></li>
       </ul>
     </div>
     <div class="hero__foot">
-      <p class="hero__p">Оперируем на&nbsp;эксимерном лазере ALLEGRETTO и&nbsp;факоэмульсификаторе OPTIKON. Проспект Имама Шамиля, 18д — в&nbsp;центре города.</p>
+      <p class="hero__p">Оперируем на&nbsp;эксимерном лазере ALLEGRETTO и&nbsp;факоэмульсификаторе OPTIKON. Проспект Имама Шамиля, 18д&nbsp;— в&nbsp;центре города.</p>
       <a class="split split--wide" href="#zapis"><span class="split__t">Записаться на консультацию</span><span class="split__d" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -100,7 +103,7 @@
     <li class="cell">
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i></div>
       <h3>К нам приезжают издалека</h3>
-      <p>Принимаем пациентов не&nbsp;только из&nbsp;Махачкалы — из&nbsp;разных уголков Дагестана, соседних регионов и&nbsp;городов России.</p>
+      <p>Принимаем пациентов не&nbsp;только из&nbsp;Махачкалы&nbsp;— из&nbsp;разных уголков Дагестана, соседних регионов и&nbsp;городов России.</p>
     </li>
   </ul>
 </section>
@@ -163,7 +166,7 @@
         </a>
       </li>
       <li>
-        <a class="usl__row" href="../z/lazernaya-korrekciya.html">
+        <a class="usl__row" href="lazernaya-korrekciya.html">
           <span class="usl__name">Лазерная коррекция зрения</span>
           <span class="usl__desc">Super LASIK&nbsp;— персонализированная коррекция, лазер работает меньше минуты</span>
           <span class="usl__price">40&nbsp;000&nbsp;₽</span>
@@ -171,7 +174,7 @@
         </a>
       </li>
       <li>
-        <a class="usl__row" href="../z/katarakta.html">
+        <a class="usl__row" href="katarakta.html">
           <span class="usl__name">Хирургия катаракты</span>
           <span class="usl__desc">Удаление помутневшего хрусталика: прокол 1,8&nbsp;мм, без&nbsp;швов. Цена зависит от&nbsp;линзы</span>
           <span class="usl__price">от 40&nbsp;000&nbsp;₽</span>
@@ -292,7 +295,7 @@
       <li>
         <img src="img/eq-optikon.jpg" alt="" loading="lazy" width="1672" height="941">
         <div>
-          <h3>Факоэмульсификатор OPTIKON ASSISTANT</h3>
+          <h3>Факоэмульсификатор OPTIKON&nbsp;ASSISTANT</h3>
           <p>Удаляет помутневший хрусталик через микропрокол.</p>
         </div>
       </li>
@@ -376,13 +379,13 @@
               <option>Пресбиопия</option>
               <option>Вторичная катаракта</option>
               <option>Кросслинкинг роговицы</option>
-              <option>Другое — уточню по телефону</option>
+              <option>Другое</option>
             </select>
           </span>
         </label>
+        <p class="zapis__st" id="zapis-st" role="status" aria-live="polite"></p>
       </div>
       <button class="split split--wide" type="submit"><span class="split__t">Записаться на консультацию</span><span class="split__d" aria-hidden="true"></span></button>
-      <p class="zapis__st" id="zapis-st" role="status" aria-live="polite"></p>
       <p class="zapis__note">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="../z/politika.html">политикой обработки персональных данных</a></p>
     </form>
   </div>
@@ -431,6 +434,6 @@
   </div>
 </footer>
 
-<script src="v.js?v=f8fbd1f7" defer></script>
+<script src="v.js?v=6ac00914" defer></script>
 </body>
 </html>

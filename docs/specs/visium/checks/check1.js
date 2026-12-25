@@ -65,7 +65,7 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); }; const ok =
   // 3. ключевые факты на месте
   const text = (await page.evaluate(() => document.body.innerText)).replace(/\u00a0/g, ' ');
   for (const f of FACTS) text.includes(f) ? ok(`факт на месте: ${f}`) : bad(`нет текста: ${f}`);
-  const counts = await page.evaluate(() => ({ usl: document.querySelectorAll('#uslugi a[href*="../z/"]:not(.more)').length, vr: document.querySelectorAll('#vrachi a[href*="vrach-"]').length, vid: document.querySelectorAll('#otzyvy a[href*="youtu"]').length, h1: document.querySelectorAll('h1').length }));
+  const counts = await page.evaluate(() => ({ usl: document.querySelectorAll('#uslugi a.usl__row').length, vr: document.querySelectorAll('#vrachi a[href*="vrach-"]').length, vid: document.querySelectorAll('#otzyvy a[href*="youtu"]').length, h1: document.querySelectorAll('h1').length }));
   counts.usl === 8 ? ok('услуг 8') : bad(`услуг ${counts.usl}, а не 8`);
   counts.vr === 4 ? ok('врачей 4') : bad(`врачей ${counts.vr}, а не 4`);
   counts.vid === 3 ? ok('видео 3') : bad(`видео ${counts.vid}, а не 3`);

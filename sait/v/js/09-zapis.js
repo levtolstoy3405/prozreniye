@@ -6,7 +6,9 @@
       e.preventDefault();
       const digits = tel.value.replace(/\D/g, '');
       st.classList.remove('is-err');
-      if (digits.length < 10 || digits.length > 12 || /^(\d)\1+$/.test(digits)) {
+      /* российский номер: 11 цифр с 7 или 8 в начале либо 10 цифр без них */
+      const full = /^[78]/.test(digits) ? digits.length === 11 : digits.length === 10;
+      if (!full || /^(\d)\1+$/.test(digits)) {
         tel.setAttribute('aria-invalid', 'true');
         st.classList.add('is-err');
         st.textContent = 'Введите номер телефона полностью, например +7 989 660-87-88';

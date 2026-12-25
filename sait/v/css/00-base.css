@@ -18,7 +18,7 @@
   --muted: #55627A;           /* второстепенный текст на светлом (6:1) */
   --line: #D3DAE6;            /* волосяные линии на светлом */
   --line-dark: rgba(255, 255, 255, .26);
-  --on-dark-2: rgba(255, 255, 255, .76);
+  --on-dark-2: rgba(255, 255, 255, .82);
   --err: #A3243B;
 
   /* поверхность по умолчанию — светлая; блоки .sec--color и .sec--deep переопределяют */
@@ -49,7 +49,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-h) + 8px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; font: 400 var(--fs-body)/1.5 var(--font); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }

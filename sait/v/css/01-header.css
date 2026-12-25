@@ -9,14 +9,17 @@
 .nav { display: flex; gap: 32px; font-size: var(--fs-body); }
 .nav a { padding-block: 12px; opacity: .9; text-decoration: underline transparent 1px; text-underline-offset: 6px; transition: text-decoration-color .16s ease, opacity .16s ease; }
 .nav a:hover { opacity: 1; text-decoration-color: currentColor; }
+.nav a[aria-current] { opacity: 1; text-decoration-color: currentColor; }
 .hdr__act { display: flex; align-items: center; gap: 24px; flex: none; }
 .hdr__tel { font-size: var(--fs-body); white-space: nowrap; padding-block: 12px; }
 .hdr__btn { display: inline-flex; align-items: center; height: 44px; padding: 0 26px; background: #fff; color: var(--ink); border-radius: var(--r); font-size: var(--fs-small); transition: background-color .16s ease, color .16s ease; }
 .hdr__btn:hover { background: var(--sky-100); }
 
-.hdr.is-solid { background: rgba(243, 245, 248, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-.hdr.is-solid .logo img { filter: none; }
-.hdr.is-solid .hdr__btn { background: var(--navy-700); color: #fff; }
+.hdr.is-solid, html:not(.js) .hdr { background: rgba(243, 245, 248, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.hdr.is-solid .logo img, html:not(.js) .hdr .logo img { filter: none; }
+.hdr.is-solid .hdr__btn, html:not(.js) .hdr__btn { background: var(--navy-700); color: #fff; }
+/* без скриптов меню-шторка не откроется — кнопку не показываем */
+html:not(.js) .burger { display: none; }
 .hdr.is-solid .hdr__btn:hover { background: var(--navy-800); }
 
 /* кнопка меню (телефон и планшет) */
@@ -28,7 +31,7 @@
 .burger[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
 
 /* меню-шторка */
-.menu { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: calc(var(--hdr-h) + 24px) var(--pad) calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; color: #fff;
+.menu { position: fixed; inset: var(--hdr-h) 0 0; z-index: 40; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 24px var(--pad) calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; color: #fff;
   background: radial-gradient(70% 50% at 0% 100%, color-mix(in srgb, var(--glow) 50%, transparent), transparent 70%), linear-gradient(160deg, var(--navy-700), var(--navy-900)); }
 .menu[hidden] { display: none; }
 .menu__nav { display: flex; flex-direction: column; }
@@ -38,7 +41,8 @@
 .menu .split { display: flex; }
 .menu .split__t { flex: 1; justify-content: center; padding: 0 16px; }
 html.is-menu { overflow: hidden; }
-html.is-menu .hdr { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; box-shadow: none; }
+/* шторка начинается под шапкой: при прокрутке длинного меню ссылки не заезжают под логотип */
+html.is-menu .hdr { background: var(--navy-700); -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; box-shadow: none; }
 html.is-menu .hdr .logo img { filter: brightness(0) invert(1); }
 html.is-menu .hdr__btn { display: none; }
 
@@ -49,4 +53,6 @@ html.is-menu .hdr__btn { display: none; }
   .hdr__act { gap: 8px; }
 }
 @media (max-width: 720px) { .hdr__btn { height: 40px; padding: 0 18px; } }
+/* телефоны уже 375: иначе кнопка меню уезжает за край */
+@media (max-width: 400px) { .hdr__in { gap: 8px; } .hdr__btn { padding: 0 12px; } .logo__eye { height: 24px; } .logo__txt { height: 21px; } }
 @media (min-width: 961px) { .menu { display: none !important; } }

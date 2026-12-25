@@ -25,7 +25,7 @@
   .hero__team { grid-column: 1; grid-row: 2; margin-top: 32px; }
 }
 @media (max-width: 720px) {
-  .hero { min-height: clamp(640px, 100svh, 780px); }
+  .hero { min-height: clamp(520px, 100svh, 780px); }
   .hero__bg { background-size: 760px auto; background-position: left 36% bottom 150px;
     -webkit-mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 340px), transparent calc(100% - 175px)); mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 340px), transparent calc(100% - 175px)); }
   .hero__shade { background: linear-gradient(180deg, rgba(8, 15, 28, .8) 0%, rgba(8, 15, 28, .3) 36%, rgba(8, 15, 28, 0) 50%, rgba(8, 15, 28, 0) 66%, rgba(8, 15, 28, .8) 100%); }

@@ -16,11 +16,13 @@
 .doc:hover .doc__name { text-decoration-color: currentColor; }
 .doc__meta { display: block; font-size: var(--fs-small); color: var(--fg2); }
 /* крайние ячейки уже средних (у них поле страницы), а рамки фото должны быть одной высоты — иначе ФИО стоят на разных уровнях */
+/* ФИО в одну или две строки — должности всё равно на одной линии */
+@media (min-width: 900px) { .vrachi__grid .doc__name { min-height: 2.4em; } }
 @media (min-width: 900px) { .doc__ph { aspect-ratio: auto; height: calc((25vw - var(--pad) - var(--col-pad)) * 1.25); } }
 .vrachi__all { border-top: 1px solid var(--rule); padding: 16px var(--pad); }
 
 @media (max-width: 899px) {
-  .vrachi__grid { grid-template-columns: repeat(2, 1fr); }
+  .vrachi__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vrachi__grid li { padding-bottom: 32px; }
   .vrachi__grid li:nth-child(odd) { border-left: 0; padding-left: var(--pad); }
   .vrachi__grid li:nth-child(even) { padding-right: var(--pad); }

@@ -21,14 +21,14 @@
   .ftr__col:nth-child(odd) { border-left: 0; padding-left: var(--pad); }
   .ftr__col:nth-child(even) { padding-right: var(--pad); }
   .ftr__col:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
+  /* ссылки подвала на телефоне и планшете — не ниже 44 пикселей под палец */
+  .ftr__col li { padding-block: 0; }
+  .ftr__col li + li { margin-top: 0; }
+  .ftr__col li:not(:has(a)) { padding-block: 6px; }
+  .ftr__col a { padding-block: 11px; margin-block: 0; }
 }
 @media (max-width: 720px) {
   .ftr__grid { grid-template-columns: 1fr; }
   .ftr__col, .ftr__col:nth-child(n) { padding: 32px var(--pad); border-left: 0; border-top: 1px solid var(--line-dark); }
   .ftr__col:first-child { border-top: 0; }
-  /* ссылки подвала на телефоне — не ниже 44 пикселей под палец */
-  .ftr__col li { padding-block: 0; }
-  .ftr__col li + li { margin-top: 0; }
-  .ftr__col li:not(:has(a)) { padding-block: 6px; }
-  .ftr__col a { padding-block: 11px; margin-block: 0; }
 }
