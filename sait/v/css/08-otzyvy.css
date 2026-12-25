@@ -1,7 +1,5 @@
-/* Отзывы: светлый блок, три видео справа от рельса, ссылка внизу рельса */
+/* Отзывы: светлый блок, три видео справа от рельса */
 .otzyvy__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
-.otzyvy__list, .otzyvy__all { grid-row: 1; }
-.otzyvy__all { align-self: end; }
 .video { display: block; }
 .video__ph { position: relative; display: block; overflow: hidden; margin-bottom: 16px; }
 .video__ph img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .4s var(--ease); }
@@ -15,8 +13,7 @@
 
 @media (max-width: 1100px) {
   .otzyvy__body { display: block; padding-inline: var(--pad); }
-  .otzyvy__list, .otzyvy__all { padding-inline: 0; }
-  .otzyvy__all { margin-top: 24px; }
+  .otzyvy__list { padding-inline: 0; }
 }
 @media (max-width: 720px) {
   .otzyvy__list { grid-template-columns: 1fr; gap: 32px; }

@@ -1,8 +1,10 @@
 /* Герой: тёмное фото глаза на весь экран; текст привязан к углам, как у образца */
 .hero { position: relative; isolation: isolate; min-height: clamp(620px, 100svh, 860px); color: #fff; background: var(--deep); overflow: hidden; display: flex; }
-.hero__bg { position: absolute; inset: 0; z-index: -2; background: url(img/eye-hero.jpg) left 14vw top 46% / max(108vw, 1300px) auto no-repeat; filter: saturate(.72) contrast(1.06) brightness(.92);
+.hero__bg { position: absolute; inset: 0; z-index: -2; background: url(img/eye-hero.jpg) left 10.8vw top 60% / max(125vw, 1500px) auto no-repeat; filter: saturate(.8) contrast(1.04);
   -webkit-mask-image: linear-gradient(90deg, transparent 12vw, #000 44vw); mask-image: linear-gradient(90deg, transparent 12vw, #000 44vw); }
-.hero__bg::after { content: ""; position: absolute; inset: 0; background: rgba(15, 52, 133, .5); mix-blend-mode: multiply; }
+.hero__bg::after { content: ""; position: absolute; inset: 0; background: rgba(15, 52, 133, .38); mix-blend-mode: multiply; }
+/* чёткие и очень широкие экраны получают файл 2880 пикселей */
+@media (min-resolution: 1.5dppx) and (min-width: 721px), (min-width: 1700px) { .hero__bg { background-image: url(img/eye-hero-2x.jpg); } }
 .hero__shade { position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(90deg, rgba(8, 15, 28, .9) 0%, rgba(8, 15, 28, .6) 36%, rgba(8, 15, 28, .12) 60%, rgba(8, 15, 28, 0) 78%),
   linear-gradient(180deg, rgba(8, 15, 28, .7) 0%, rgba(8, 15, 28, 0) 26%); }
@@ -17,19 +19,20 @@
 .hero__foot { grid-column: 1 / -1; align-self: end; }
 .hero__p { max-width: 22.5em; margin-bottom: 28px; line-height: 1.45; color: var(--on-dark-2); }
 
-@media (max-width: 1100px) { .hero__bg { background-position: left 29% top 46%; } }
+@media (max-width: 1100px) { .hero__bg { background-position: left 34% top 60%; } }
 @media (max-width: 960px) {
   .hero__in { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
   .hero__team { grid-column: 1; grid-row: 2; margin-top: 32px; }
 }
 @media (max-width: 720px) {
   .hero { min-height: clamp(640px, 100svh, 780px); }
-  .hero__bg { background-size: 720px auto; background-position: left 53% bottom 96px;
-    -webkit-mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 230px), transparent calc(100% - 100px)); mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 230px), transparent calc(100% - 100px)); }
+  .hero__bg { background-size: 760px auto; background-position: left 36% bottom 150px;
+    -webkit-mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 340px), transparent calc(100% - 175px)); mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 340px), transparent calc(100% - 175px)); }
   .hero__shade { background: linear-gradient(180deg, rgba(8, 15, 28, .8) 0%, rgba(8, 15, 28, .3) 36%, rgba(8, 15, 28, 0) 50%, rgba(8, 15, 28, 0) 66%, rgba(8, 15, 28, .8) 100%); }
-  .hero__in { padding-top: 96px; padding-bottom: 24px; }
+  .hero__in { grid-template-rows: auto 1fr auto; padding-top: 96px; padding-bottom: 24px; }
   .hero__t { font-size: 29px; }
-  .hero__team { width: 100%; margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+  /* на телефоне врачи стоят внизу, над текстом и кнопкой, чтобы не закрывать глаз */
+  .hero__team { align-self: end; width: 100%; margin: 0 0 16px; display: flex; align-items: center; gap: 12px; }
   .hero__team p { order: 2; margin: 0; font-size: 14px; }
   .hero__team ul { flex: none; grid-template-columns: repeat(4, 44px); gap: 4px; }
   .hero__p { margin-bottom: 20px; }

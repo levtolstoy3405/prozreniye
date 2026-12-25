@@ -3,7 +3,7 @@
 .why .sec__head { padding-bottom: 64px; }
 .why .h2 { max-width: 16em; }
 .why__grid { border-top: 1px solid var(--rule); }
-.cell { padding: 40px var(--col-pad) 112px; border-left: 1px solid var(--rule); }
+.cell { padding: 32px var(--col-pad) 64px; border-left: 1px solid var(--rule); }
 .cell:first-child { border-left: 0; padding-left: var(--pad); }
 .cell:last-child { padding-right: var(--pad); }
 .dots { display: grid; grid-template-columns: repeat(2, 7px); gap: 3px; margin-bottom: 28px; }

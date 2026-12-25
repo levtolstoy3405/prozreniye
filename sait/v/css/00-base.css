@@ -37,12 +37,12 @@
   /* отступы: 4 · 8 · 16 · 24 · 32 · 48 · 64 (+96, 128 между блоками) */
   --pad: 32px;                /* поля страницы и первой колонки */
   --col-pad: 16px;            /* отступ содержимого от линии колонки */
-  --sec-top: 128px; --sec-bot: 96px;
+  --sec-top: 96px; --sec-bot: 96px;
   --r: 3px;
   --hdr-h: 76px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
-@media (max-width: 1100px) { :root { --pad: 24px; --sec-top: 96px; --sec-bot: 80px; } }
+@media (max-width: 1100px) { :root { --pad: 24px; --sec-top: 80px; --sec-bot: 80px; } }
 @media (max-width: 720px) { :root { --pad: 16px; --sec-top: 72px; --sec-bot: 64px; --fs-h3: 20px; --fs-lead: 18px; --hdr-h: 64px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,7 +70,7 @@ button, input, select { font: inherit; color: inherit; }
 .sec--white { background: var(--white); }
 .sec--deep { --fg: #fff; --fg2: var(--on-dark-2); --rule: var(--line-dark); background: var(--deep); }
 .sec--color { --fg: #fff; --fg2: var(--on-dark-2); --rule: var(--line-dark); background:
-  radial-gradient(52% 95% at 9% 92%, color-mix(in srgb, var(--glow) 62%, transparent) 0%, transparent 62%),
+  radial-gradient(52% 95% at 9% 92%, color-mix(in srgb, var(--glow) 45%, transparent) 0%, transparent 62%),
   radial-gradient(40% 70% at 96% 100%, color-mix(in srgb, var(--glow) 26%, transparent) 0%, transparent 70%),
   linear-gradient(102deg, var(--navy-600) 0%, var(--navy-800) 58%, var(--navy-700) 100%); }
 /* линия сетки между рельсом и содержимым, идёт на всю высоту блока */
@@ -103,7 +103,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 @media (max-width: 720px) {
   .sec__head { padding-bottom: 32px; }
-  .split--wide { display: flex; }
+  .split--wide { display: flex; width: 100%; }
   .split--wide .split__t { flex: 1; justify-content: center; padding: 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
