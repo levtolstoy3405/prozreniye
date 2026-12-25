@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru" data-p="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Примерка варианта «V» — глазная клиника «Прозрение»</title>
+<link rel="stylesheet" href="fonts/jost.css">
+<style>
+/* Примерка: первые три блока образца Visium в цветах «Прозрения». Не финальная вёрстка. */
+:root {
+  --deep: #0A1424;            /* тени фото, самый тёмный */
+  --ink: #101B30;             /* текст на светлом */
+  --muted: #55627A;           /* второстепенный текст на светлом (6:1) */
+  --paper: #F3F5F8;           /* светлый фон с холодным подтоном */
+  --line: #D3DAE6;            /* волосяные линии на светлом */
+  --on-dark: #fff;
+  --on-dark-2: rgba(255, 255, 255, .74);
+  --line-dark: rgba(255, 255, 255, .26);
+  --font: "Jost", Arial, sans-serif;
+  --pad: 32px;
+  --r: 3px;
+}
+/* A — «Сталь»: тот же приглушённый настрой, что у образца, но в синем тоне «Прозрения» */
+[data-p="a"] {
+  --b-900: #26375A; --b-800: #32486F; --b-700: #3F5880; --b-600: #4D6893; --b-glow: #86A2C8;
+  --cta: #5A77A6; --cta-h: #4D6893; --cta-ink: #fff;
+  --tint: rgba(34, 52, 88, .38);
+}
+/* B — «Фирменный»: тёмно-синий и голубой с логотипа */
+[data-p="b"] {
+  --b-900: #082569; --b-800: #0B2A70; --b-700: #0F3485; --b-600: #1C45A0; --b-glow: #4F86DA;
+  --cta: #5FB1E3; --cta-h: #7CC1EA; --cta-ink: #082569;
+  --tint: rgba(15, 52, 133, .5);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-weight: 400; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 5px var(--b-900); }
+.shell { padding-inline: var(--pad); }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); }
+.tag { font-size: 13px; line-height: 1.2; letter-spacing: .02em; }
+.h2 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; font-weight: 400; letter-spacing: -.012em; text-wrap: balance; }
+
+/* Кнопка образца: надпись + отдельный квадрат с точкой */
+.split { display: inline-flex; gap: 3px; }
+.split__t, .split__d { height: 52px; background: var(--cta); color: var(--cta-ink); border-radius: var(--r); transition: background-color .16s ease; }
+.split__t { display: inline-flex; align-items: center; padding: 0 40px; font-size: 15px; }
+.split__d { width: 52px; display: grid; place-items: center; }
+.split__d::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .16s ease; }
+.split:hover .split__t, .split:hover .split__d { background: var(--cta-h); }
+.split:hover .split__d::before { transform: scale(1.6); }
+.split:active .split__t, .split:active .split__d { transform: translateY(1px); }
+
+/* Шапка поверх фото */
+.hdr { position: absolute; inset: 0 0 auto; z-index: 3; height: 76px; display: flex; align-items: center; justify-content: space-between; color: var(--on-dark); }
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo img { filter: brightness(0) invert(1); height: 30px; width: auto; }
+.logo img + img { height: 26px; }
+.nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 36px; font-size: 15px; }
+.nav a { padding: 12px 0; opacity: .88; }
+.nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.hdr__btn { display: inline-flex; align-items: center; height: 42px; padding: 0 26px; background: #fff; color: var(--ink); border-radius: var(--r); font-size: 15px; transition: background-color .16s ease; }
+.hdr__btn:hover { background: #E4EAF3; }
+
+/* Герой */
+.hero { position: relative; isolation: isolate; min-height: clamp(620px, 100svh, 860px); color: var(--on-dark); background: var(--deep); overflow: hidden; display: flex; }
+.hero__bg { position: absolute; inset: 0; z-index: -2; background: url(img/eye-hero.jpg) left 14vw top 46% / max(108vw, 1300px) auto no-repeat; filter: saturate(.72) contrast(1.06) brightness(.92);
+  -webkit-mask-image: linear-gradient(90deg, transparent 12vw, #000 44vw); mask-image: linear-gradient(90deg, transparent 12vw, #000 44vw); }
+.hero__bg::after { content: ""; position: absolute; inset: 0; background: var(--tint); mix-blend-mode: multiply; }
+.hero__shade { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(8, 15, 28, .9) 0%, rgba(8, 15, 28, .6) 36%, rgba(8, 15, 28, .12) 60%, rgba(8, 15, 28, 0) 78%),
+  linear-gradient(180deg, rgba(8, 15, 28, .7) 0%, rgba(8, 15, 28, 0) 26%); }
+.hero__in { flex: 1; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; padding-top: 148px; padding-bottom: 56px; }
+.hero__t { grid-column: 1; max-width: 17.5em; font-size: clamp(30px, 3.3vw, 48px); line-height: 1.1; font-weight: 400; letter-spacing: -.012em; }
+.hero__team { grid-column: 2; grid-row: 1; width: 344px; }
+.hero__team p { font-size: 14px; line-height: 1.35; margin-bottom: 16px; color: var(--on-dark-2); }
+.hero__team ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hero__team a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--r); background: #E9EEF5; }
+.hero__team img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transition: transform .3s ease; }
+.hero__team a:hover img { transform: scale(1.04); }
+.hero__foot { grid-column: 1 / -1; align-self: end; }
+.hero__p { max-width: 348px; margin-bottom: 28px; font-size: 15px; line-height: 1.45; color: var(--on-dark-2); }
+
+/* Преимущества */
+.why { color: var(--on-dark); background:
+  radial-gradient(52% 95% at 9% 92%, color-mix(in srgb, var(--b-glow) 62%, transparent) 0%, transparent 62%),
+  radial-gradient(40% 70% at 96% 100%, color-mix(in srgb, var(--b-glow) 26%, transparent) 0%, transparent 70%),
+  linear-gradient(102deg, var(--b-600) 0%, var(--b-800) 58%, var(--b-700) 100%); }
+.why__top { padding-top: 128px; padding-bottom: 64px; align-items: start; }
+.why__top .tag { padding-top: 14px; color: var(--on-dark-2); }
+.why__top .h2 { grid-column: 2 / -1; max-width: 16em; }
+.why__grid { border-top: 1px solid var(--line-dark); }
+.cell { padding: 40px 32px 112px; border-left: 1px solid var(--line-dark); }
+.cell:first-child { border-left: 0; padding-left: var(--pad); }
+.cell:last-child { padding-right: var(--pad); }
+.dots { display: grid; grid-template-columns: repeat(2, 7px); gap: 3px; margin-bottom: 28px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .38); }
+.dots i.on { background: #fff; }
+.cell h3 { font-size: 19px; line-height: 1.25; font-weight: 400; margin-bottom: 16px; max-width: 13em; }
+.cell p { font-size: 15px; line-height: 1.5; color: var(--on-dark-2); max-width: 21em; }
+
+/* О клинике */
+.about { position: relative; padding-top: 112px; padding-bottom: 96px; }
+.about::before { content: ""; position: absolute; top: 0; bottom: 0; left: 25%; width: 1px; background: var(--line); }
+.about__top { padding-bottom: 48px; align-items: start; }
+.about__top .tag { padding-top: 14px; color: var(--muted); }
+.about__top .h2 { grid-column: 2 / -1; max-width: 17em; padding-left: 32px; }
+.about__pics { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.about__pics img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--deep); }
+.about__low { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 40px; }
+.about__cta { align-self: end; position: relative; }
+.about__txt { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 40px; }
+.stat { min-height: 148px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; border-radius: var(--r);
+  background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--b-glow) 55%, transparent), transparent 70%), linear-gradient(120deg, var(--b-600), var(--b-800)); }
+.stat b { font-size: 34px; line-height: 1; font-weight: 400; letter-spacing: -.01em; }
+.stat span { font-size: 14px; line-height: 1.3; color: var(--on-dark-2); }
+
+/* Переключатель примерки (в сайт не идёт) */
+.sw { position: fixed; z-index: 9; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; background: rgba(10, 20, 36, .88); border-radius: 8px; font-size: 14px; white-space: nowrap; }
+.sw button { all: unset; cursor: pointer; padding: 10px 16px; border-radius: 5px; color: #fff; opacity: .7; }
+.sw button[aria-pressed="true"] { background: #fff; color: var(--ink); opacity: 1; }
+.sw button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  :root { --pad: 24px; }
+  .nav { gap: 22px; }
+  .cols { grid-template-columns: repeat(2, 1fr); }
+  .why__top .tag, .about__top .tag { grid-column: 1 / -1; padding: 0 0 20px; }
+  .why__top .h2, .about__top .h2 { grid-column: 1 / -1; padding-left: 0; }
+  .why__top { padding-top: 88px; padding-bottom: 48px; }
+  .cell { padding: 32px 24px 56px; }
+  .cell:nth-child(odd) { border-left: 0; padding-left: var(--pad); }
+  .cell:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
+  .about::before { display: none; }
+  .about { padding-top: 88px; }
+  .about__low { grid-template-columns: 1fr; gap: 40px; }
+  .about__cta { order: 2; }
+}
+@media (max-width: 1100px) { .hero__bg { background-position: left 29% top 46%; } }
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .hero__in { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+  .hero__team { grid-column: 1; grid-row: 2; margin-top: 32px; }
+}
+@media (max-width: 720px) {
+  :root { --pad: 16px; }
+  .hdr { height: 64px; }
+  .nav { display: none; }
+  .hdr__btn { height: 40px; padding: 0 18px; }
+  .hero { min-height: clamp(640px, 100svh, 780px); }
+  .hero__bg { background-size: 720px auto; background-position: left 53% bottom 96px;
+    -webkit-mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 230px), transparent calc(100% - 100px)); mask-image: linear-gradient(180deg, transparent calc(100% - 560px), #000 calc(100% - 440px), #000 calc(100% - 230px), transparent calc(100% - 100px)); }
+  .hero__shade { background:
+    linear-gradient(180deg, rgba(8, 15, 28, .8) 0%, rgba(8, 15, 28, .3) 36%, rgba(8, 15, 28, 0) 50%, rgba(8, 15, 28, 0) 66%, rgba(8, 15, 28, .8) 100%); }
+  .hero__in { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; padding-top: 96px; padding-bottom: 24px; }
+  .hero__t { font-size: 29px; }
+  .hero__team { grid-column: 1; grid-row: 2; width: 100%; margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+  .hero__team p { order: 2; margin: 0; font-size: 13px; }
+  .hero__team ul { flex: none; grid-template-columns: repeat(4, 40px); gap: 4px; }
+  .hero__p { margin-bottom: 20px; }
+  .split { display: flex; }
+  .split__t { flex: 1; justify-content: center; padding: 0 16px; }
+  .cols { grid-template-columns: 1fr; }
+  .why__top { padding-top: 72px; padding-bottom: 40px; }
+  .cell, .cell:first-child, .cell:last-child { padding: 28px var(--pad) 36px; border-left: 0; border-top: 1px solid var(--line-dark); }
+  .cell:first-child { border-top: 0; }
+  .dots { margin-bottom: 20px; }
+  .about { padding-top: 72px; padding-bottom: 96px; }
+  .about__top { padding-bottom: 32px; }
+  .about__pics { grid-template-columns: 1fr; }
+  .about__low { margin-top: 32px; }
+  .about__txt { grid-template-columns: 1fr; gap: 16px; }
+  .stats { margin-top: 32px; gap: 4px; }
+  .stat { min-height: 124px; padding: 14px 12px; }
+  .stat b { font-size: 24px; }
+  .stat span { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hdr shell">
+  <a class="logo" href="#" aria-label="Прозрение — глазная клиника">
+    <img src="img/logo-eye.png" alt="" width="172" height="100">
+    <img src="img/logo-txt.png" alt="" width="172" height="45">
+  </a>
+  <nav class="nav" aria-label="Разделы сайта">
+    <a href="#">О клинике</a><a href="#">Услуги</a><a href="#">Врачи</a><a href="#">Цены</a><a href="#">Отзывы</a><a href="#">Контакты</a>
+  </nav>
+  <a class="hdr__btn" href="#">Записаться</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__bg" role="img" aria-label="Глаз крупным планом"></div>
+    <div class="hero__shade"></div>
+    <div class="hero__in shell">
+      <h1 class="hero__t">Глазная клиника в Махачкале — от&nbsp;диагностики и&nbsp;лазерной коррекции до&nbsp;хирургии катаракты</h1>
+      <div class="hero__team">
+        <p>Врачи клиники: 23&nbsp;700+ операций катаракты и&nbsp;12&nbsp;500+ лазерных коррекций</p>
+        <ul>
+          <li><a href="#" aria-label="Алиев Ахмед, офтальмохирург"><img src="img/aliev-big.png" alt=""></a></li>
+          <li><a href="#" aria-label="Закиева Сават, лазерный хирург"><img src="img/doc-zakieva.jpg" alt=""></a></li>
+          <li><a href="#" aria-label="Нурудинов Муса, офтальмохирург"><img src="img/doc-2.png" alt=""></a></li>
+          <li><a href="#" aria-label="Казиева Аминат, офтальмолог"><img src="img/doc-4.png" alt=""></a></li>
+        </ul>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__p">Больше 10 лет помогаем видеть этот мир лучше. Проспект Имама Шамиля, 18д — в&nbsp;центре города.</p>
+        <a class="split" href="#"><span class="split__t">Записаться на консультацию</span><span class="split__d" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="why__top cols shell">
+      <p class="tag">[ преимущества ]</p>
+      <h2 class="h2">Почему своё зрение доверяют клинике «Прозрение»</h2>
+    </div>
+    <div class="why__grid cols">
+      <div class="cell">
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <h3>Опыт, которому доверяют</h3>
+        <p>10 лет работы, 23&nbsp;700+ операций по&nbsp;факоэмульсификации катаракты и&nbsp;12&nbsp;500+ лазерных коррекций.</p>
+      </div>
+      <div class="cell">
+        <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></div>
+        <h3>Команда ведущих хирургов</h3>
+        <p>Офтальмохирурги с&nbsp;многолетним стажем: каждый пациент получает лечение у&nbsp;профессионала.</p>
+      </div>
+      <div class="cell">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i></div>
+        <h3>Технологии мирового уровня</h3>
+        <p>Современное диагностическое и&nbsp;хирургическое оборудование — точные исследования, безопасные операции и&nbsp;быстрое восстановление.</p>
+      </div>
+      <div class="cell">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i></div>
+        <h3>К нам приезжают издалека</h3>
+        <p>Принимаем пациентов не&nbsp;только из&nbsp;Махачкалы — из&nbsp;разных уголков Дагестана, соседних регионов и&nbsp;городов России.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about shell">
+    <div class="about__top cols">
+      <p class="tag">[ о клинике ]</p>
+      <h2 class="h2">«Прозрение» — больше 10 лет помогаем видеть этот мир лучше</h2>
+    </div>
+    <div class="about__pics">
+      <img src="img/iris.jpg" alt="Радужка глаза крупным планом" style="object-position: 50% 50%">
+      <img src="img/reception.jpg" alt="Стойка регистратуры клиники «Прозрение»" style="object-position: 50% 42%">
+    </div>
+    <div class="about__low">
+      <div class="about__cta">
+        <a class="split" href="#"><span class="split__t">Записаться на приём</span><span class="split__d" aria-hidden="true"></span></a>
+      </div>
+      <div>
+        <div class="about__txt">
+          <p>Глазная клиника в&nbsp;центре Махачкалы — проспект Имама Шамиля, 18д. Доброжелательный персонал и&nbsp;внимательные врачи будут с&nbsp;вами на&nbsp;каждом этапе.</p>
+          <p>Ахмед Алиев и&nbsp;Сават Закиева повышали квалификацию в&nbsp;МНТК «Микрохирургия глаза» им.&nbsp;С.&nbsp;Н.&nbsp;Фёдорова и&nbsp;НИИ глазных болезней им.&nbsp;Гельмгольца.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>23&nbsp;700+</b><span>операций катаракты</span></div>
+          <div class="stat"><b>12&nbsp;500+</b><span>лазерных коррекций</span></div>
+          <div class="stat"><b>10 лет</b><span>работы клиники</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sw" role="group" aria-label="Цвет примерки">
+  <button type="button" data-set="a" aria-pressed="true">A · Сталь</button>
+  <button type="button" data-set="b" aria-pressed="false">B · Фирменный синий</button>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('.sw button');
+  function set(p) { root.dataset.p = p; btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === p)); }); }
+  var q = new URLSearchParams(location.search).get('p'); if (q === 'a' || q === 'b') set(q);
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); history.replaceState(null, '', '?p=' + b.dataset.set); }); });
+})();
+</script>
+</body>
+</html>

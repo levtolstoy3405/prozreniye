@@ -6,3 +6,5 @@ __pycache__/
 .vercel
 .env*
 docs/specs/zclinic/shots/
+docs/specs/visium/shots/
+.playwright-mcp/
