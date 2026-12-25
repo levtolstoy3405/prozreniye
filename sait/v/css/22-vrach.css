@@ -1,0 +1,59 @@
+/* Страницы врачей. Части: .dhero (первый экран врача), .intro (вводный текст с меткой в «рельсе»),
+   .steps--facts (ячейки «год — событие» по сетке), .say (крупная цитата), .doc__ph--txt (ячейка «все врачи»).
+   Остальное берётся из 20-inner.css (.vid — текст + фото, .kv--page — строки «год — награда», .prose) и 06-vrachi.css (карточки врачей). */
+
+/* ---- первый экран: текст в колонках 1–2, портрет в колонке 3, цифры в колонке 4 ---- */
+.dhero { color: #fff; background: var(--deep); --fg: #fff; --fg2: var(--on-dark-2); --rule: var(--line-dark); }
+.dhero__in { align-items: stretch; padding-top: calc(var(--hdr-h) + 40px); }
+.dhero__txt { grid-column: 1 / 3; display: flex; flex-direction: column; align-items: flex-start; padding: 0 var(--col-pad) 48px var(--pad); }
+.dhero__role { margin-top: 24px; font-size: var(--fs-lead); line-height: 1.35; color: var(--on-dark-2); }
+.dhero__t { margin-top: 16px; font-size: var(--fs-h1); line-height: 1.1; font-weight: 400; letter-spacing: -.012em; }
+.dhero__p { margin-top: 24px; max-width: 30em; line-height: 1.5; color: var(--on-dark-2); }
+.dhero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; margin-top: auto; padding-top: 48px; }
+.dhero__act .more { color: #fff; }
+.dhero__ph { grid-column: 3; align-self: end; margin: 0 var(--col-pad); }
+.dhero__stats { grid-column: 4; align-self: end; border-left: 1px solid var(--line-dark); }
+.dhero__stats li { padding: 24px var(--pad) 24px var(--col-pad); border-top: 1px solid var(--line-dark); font-size: var(--fs-small); line-height: 1.4; color: var(--on-dark-2); }
+.dhero__stats b { display: block; margin-bottom: 4px; font-size: var(--fs-h2); line-height: 1.1; font-weight: 400; letter-spacing: -.012em; color: #fff; }
+
+/* ---- вводный текст: метка в «рельсе», абзацы крупнее обычных ---- */
+.intro .prose p { font-size: var(--fs-lead); line-height: 1.45; color: var(--fg); }
+
+/* ---- ячейки «год — событие»: тот же рисунок, что у шагов, но ниже и без номера ---- */
+.steps--facts > li { min-height: 168px; }
+.steps--facts .step__t { margin-bottom: 8px; font-size: var(--fs-h3); }
+
+/* ---- крупная цитата ---- */
+.say { grid-column: 2 / -1; padding-inline: var(--col-pad) var(--pad); max-width: 34em; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.25; }
+.say__src { display: block; margin-top: 24px; font-size: var(--fs-small); line-height: 1.4; color: var(--fg2); }
+
+/* ---- ячейка «все врачи» в ряду карточек ---- */
+.doc__ph--txt { display: grid; place-items: center; background: var(--navy-700); color: #fff; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.012em; }
+
+@media (max-width: 1100px) {
+  .intro .tag { padding-bottom: 16px; }
+  .say { grid-column: 1 / -1; padding-inline: var(--pad); }
+}
+@media (max-width: 960px) {
+  .dhero__in { grid-template-columns: repeat(2, 1fr); }
+  .dhero__txt { grid-column: 1 / -1; padding-right: var(--pad); padding-bottom: 40px; }
+  .dhero__act { margin-top: 0; padding-top: 32px; }
+  .dhero__ph { grid-column: 1; margin: 0 var(--col-pad) 0 var(--pad); }
+  .dhero__stats { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .dhero__in { padding-top: calc(var(--hdr-h) + 16px); }
+  .dhero__t { font-size: 29px; }
+  .dhero__act { width: 100%; }
+  .dhero__stats li { padding-block: 16px; }
+  .dhero__stats b { font-size: 26px; }
+  .steps--facts > li, .steps--facts > li:nth-child(n) { min-height: 0; }
+}
+
+/* текст рядом с фото (.vid__txt) на страницах врачей: абзацы, список, строка-итог */
+.prose-in > * + * { margin-top: 16px; }
+.vid__credo { color: var(--fg); }
+.kv__v p + p { margin-top: 4px; }
+.kv__v b { font-weight: 400; color: var(--fg); }
+.vid__ph img[style] { height: auto; }
+.vid__body + .vid__body { margin-top: 48px; }

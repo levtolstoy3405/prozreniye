@@ -1,0 +1,60 @@
+/* «О клинике»: фото с крупными цифрами, направления, сетка приборов, сканы лицензии. */
+.okl-ph { grid-column: 2 / 4; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; padding-inline: var(--col-pad); }
+.okl-nums { grid-column: 4; align-self: end; }
+.okl-nums li { padding: 24px var(--pad) 0 var(--col-pad); border-top: 1px solid var(--rule); color: var(--fg2); }
+.okl-nums li + li { margin-top: 32px; }
+.okl-nums b { display: block; margin-bottom: 8px; font-size: var(--fs-h2); line-height: 1.1; font-weight: 400; letter-spacing: -.012em; color: var(--fg); }
+.okl-feat { margin-top: 64px; }
+.okl-feat > li { min-height: 128px; }
+
+.okl-treat .step__t a { text-decoration: underline 1px; text-underline-offset: 5px; }
+/* пять направлений и ячейка с кнопками: кнопки занимают остаток второго ряда */
+.okl-treat .steps > .steps__cta { grid-column: span 3; padding-right: var(--pad); gap: 8px; }
+.okl-links { display: flex; flex-wrap: wrap; column-gap: 32px; }
+
+.okl-eqp { padding-bottom: 0; }
+.okl-eq--top { border-top: 1px solid var(--rule); }
+.okl-eq > li { padding: 16px var(--col-pad) 32px; border-left: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.okl-eq img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; padding: 8px; background: var(--white); filter: brightness(1.04); }
+.okl-eq h3 { margin-top: 16px; font-size: var(--fs-lead); line-height: 1.25; font-weight: 400; overflow-wrap: break-word; }
+.okl-eq p { margin-top: 8px; font-size: var(--fs-small); line-height: 1.45; color: var(--fg2); }
+/* главный прибор: два столбца и два ряда, плашка тянется на всю высоту соседей */
+/* фон нужен, чтобы линия «рельса» не шла сквозь подпись */
+.okl-eq--top > li:first-child { position: relative; background: var(--paper); grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+.okl-eq--top > li:first-child img { flex: 1 1 0; min-height: 320px; aspect-ratio: auto; }
+.okl-eq--top > li:first-child h3 { font-size: var(--fs-h3); }
+.okl-eq--top > li:is(:first-child, :nth-child(6)), .okl-eq--rest > li:nth-child(4n+1) { border-left: 0; padding-left: var(--pad); }
+.okl-eq--top > li:is(:nth-child(3), :nth-child(5), :nth-child(9)), .okl-eq--rest > li:nth-child(4n) { padding-right: var(--pad); }
+.okl-more { border-bottom: 0; }
+.okl-more > summary { padding-left: calc(25% + var(--col-pad)); border-bottom: 1px solid var(--rule); }
+
+.okl-scans { margin-top: 48px; }
+.okl-scans li { padding-inline: var(--col-pad); }
+.okl-scans li:first-child { grid-column: 2; }
+.okl-scans li:last-child { padding-right: var(--pad); }
+.okl-scans img { width: 100%; height: auto; border: 1px solid var(--rule); }
+
+@media (max-width: 1100px) {
+  .okl-ph { grid-column: 1 / -1; padding-inline: var(--pad); }
+  .okl-nums { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; padding-inline: var(--pad); }
+  .okl-nums li, .okl-nums li + li { margin: 0; padding: 24px 0 0; }
+  .okl-feat { margin-top: 48px; }
+  .okl-feat.steps > li:nth-child(n) { min-height: 0; }
+  .okl-treat .steps > .steps__cta { grid-column: auto; }
+  .okl-eq { grid-template-columns: repeat(2, 1fr); }
+  .okl-eq > li:nth-child(n) { padding: 16px var(--col-pad) 32px; border-left: 1px solid var(--rule); }
+  .okl-eq--top > li:first-child { grid-row: auto; padding-inline: var(--pad); border-left: 0; }
+  .okl-eq--top > li:first-child img { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
+  .okl-eq--top > li:nth-child(even), .okl-eq--rest > li:nth-child(odd) { border-left: 0; padding-left: var(--pad); }
+  .okl-eq--top > li:nth-child(odd):not(:first-child), .okl-eq--rest > li:nth-child(even) { padding-right: var(--pad); }
+  .okl-more > summary { padding-left: var(--pad); }
+  .okl-scans { grid-template-columns: repeat(3, 1fr); gap: 16px; padding-inline: var(--pad); }
+  .okl-scans li:nth-child(n) { grid-column: auto; padding: 0; }
+}
+@media (max-width: 720px) {
+  .okl-nums { grid-template-columns: 1fr; }
+  .okl-eq { grid-template-columns: 1fr; }
+  .okl-eq--top > li:first-child { grid-column: auto; }
+  .okl-eq > li:nth-child(n) { padding: 16px var(--pad) 24px; border-left: 0; }
+  .okl-scans { grid-template-columns: 1fr; }
+}

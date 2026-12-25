@@ -1,0 +1,22 @@
+/* Контакты: строки связи, карта в колонках 2–4, документы строками */
+.kont .tag { padding-top: 28px; }
+.kont a, .zp-hero .phero__p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.kont a { display: inline-block; padding-block: 10px; margin-block: -10px; color: var(--navy-700); }
+.kont .kv__r { align-items: baseline; }
+.kv__v.kont__soc { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.karta__col { grid-column: 2 / -1; padding-inline: var(--col-pad) var(--pad); }
+.karta__map { height: 520px; margin-bottom: 8px; border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
+.karta__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.lawc a.kv__r { transition: background-color .16s ease; }
+.lawc a.kv__r:hover, .lawc a.kv__r:focus-visible { background: var(--sky-100); }
+.lawc a.kv__r:focus-visible { outline-color: var(--navy-700); outline-offset: -2px; box-shadow: none; }
+@media (max-width: 1100px) {
+  .kont .tag, .karta .tag { grid-column: 1 / -1; padding: 0 var(--pad) 16px; }
+  .karta__col { grid-column: 1 / -1; padding-inline: var(--pad); }
+}
+@media (max-width: 720px) { .karta__map { height: 360px; } }
+.kont > .sr, .karta > .sr { font-weight: 400; }
+/* строка-ссылка: подчёркнуто только название, не вся строка (общее правило .kv a подчёркивает всё) */
+.lawc .kv a.kv__r:not(.more) { color: var(--ink); text-decoration: none; }
+.lawc a .kv__k { text-decoration: underline 1px; text-underline-offset: 5px; }
+.lawc .kv__k, .lawc .kv__v { display: block; }

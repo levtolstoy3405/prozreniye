@@ -1,0 +1,17 @@
+/* Запись: услуги строками от линии «рельса», слева квадрат с точкой вместо кружка радио */
+.zp-hero .phero__p a { color: #fff; }
+.zp__list { grid-column: 2 / -1; border-top: 1px solid var(--rule); }
+.zp__row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 24px; align-items: center; min-height: 76px; padding: 16px var(--pad) 16px var(--col-pad); border-bottom: 1px solid var(--rule); font-size: var(--fs-h3); line-height: 1.25; cursor: pointer; transition: background-color .16s ease; }
+.zp__row:hover, .zp__row:has(input:checked) { background: var(--sky-100); }
+.zp__row input { appearance: none; width: 44px; height: 44px; margin: 0; border: 1px solid var(--line); border-radius: var(--r); background: radial-gradient(circle, var(--ink) 3px, transparent 3.5px) var(--white); cursor: pointer; }
+.zp__row input:checked { border-color: var(--navy-700); background: radial-gradient(circle, var(--white) 5px, transparent 5.5px) var(--navy-700); }
+.zp__send { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 32px var(--pad) 0 var(--col-pad); }
+.zp__note { max-width: 34em; font-size: var(--fs-small); color: var(--fg2); }
+@media (max-width: 1100px) {
+  .zp__list, .zp__send { grid-column: 1 / -1; }
+  .zp__row, .zp__send { padding-inline: var(--pad); }
+}
+@media (max-width: 720px) {
+  .zp__row { gap: 16px; min-height: 68px; padding-block: 12px; }
+}
+.zp-hero .phero__p a { white-space: nowrap; }

@@ -1,12 +1,13 @@
 /* Внутренние страницы: те же 4 колонки и «рельс», что на главной.
-   Части: .phero (первый экран), .crumbs, .sec__sub, .acc (раскрывающиеся строки), .kv (пары «название — значение»),
+   Части: .phero (первый экран; --dev — с фото прибора на белой плашке, --plain — без фото), .crumbs, .prose (текст блока), .sec--tight, .sec__sub, .acc (раскрывающиеся строки), .kv (пары «название — значение»),
    .dots, .steps (шаги по сетке), .vid (видео), .docp (врач), .lrows (строки-ссылки), .sec__foot. */
 
 /* ---- первый экран: тёмный, фото в правой половине, внизу полоса главных фактов по сетке ---- */
-.phero { position: relative; isolation: isolate; color: #fff; background: var(--deep); overflow: hidden; }
-.phero__in { display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(480px, 66svh, 620px); padding: calc(var(--hdr-h) + 40px) var(--pad) 48px; }
-.phero__bg { position: absolute; inset: 0 0 0 44%; z-index: -1; background: var(--img) var(--pos, 50% 50%) / cover no-repeat; filter: saturate(.8) contrast(1.04);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+.phero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; color: #fff; background: var(--deep); overflow: hidden; }
+.phero__in { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(480px, 66svh, 620px); padding: calc(var(--hdr-h) + 40px) var(--pad) 48px; }
+/* фото стоит в том же ряду, что и текст, и кончается над полосой фактов — лица и приборы не уходят под неё */
+.phero__bg { grid-area: 1 / 1; margin-left: 50%; position: relative; z-index: -1; background: var(--img) var(--pos, 50% 50%) / cover no-repeat; filter: saturate(.8) contrast(1.04);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36%); mask-image: linear-gradient(90deg, transparent 0, #000 36%); }
 .phero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 15, 28, .55) 0%, rgba(15, 52, 133, .38) 30%); mix-blend-mode: multiply; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-tag); line-height: 1.2; letter-spacing: .02em; color: var(--on-dark-2); }
 .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .55; }
@@ -17,12 +18,31 @@
 .phero__p { margin-top: 24px; max-width: min(34em, 46vw); line-height: 1.5; color: var(--on-dark-2); }
 .phero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; margin-top: auto; padding-top: 48px; }
 .phero__act .more { color: #fff; }
-.phero__facts { position: relative; background: var(--deep); border-top: 1px solid var(--line-dark); }
+.phero__facts { grid-area: 2 / 1; position: relative; background: var(--deep); border-top: 1px solid var(--line-dark); }
 .phero__facts > div { padding: 24px var(--col-pad) 32px; border-left: 1px solid var(--line-dark); }
 .phero__facts > div:first-child { border-left: 0; padding-left: var(--pad); }
 .phero__facts > div:last-child { padding-right: var(--pad); }
 .phero__facts dt { margin-bottom: 8px; font-size: var(--fs-tag); line-height: 1.2; letter-spacing: .02em; color: var(--on-dark-2); }
 .phero__facts dd { margin: 0; font-size: var(--fs-h3); line-height: 1.25; }
+
+/* первый экран с прибором: фото на белом фоне не затемняем, а ставим на белую плашку в колонках 3–4 */
+.phero--dev .phero__bg { margin: calc(var(--hdr-h) + 40px) var(--pad) 48px calc(50% + var(--col-pad)); padding: 24px; background: var(--white) var(--img) center / contain no-repeat content-box border-box; filter: brightness(1.04); -webkit-mask-image: none; mask-image: none; }
+.phero--dev .phero__bg::after { display: none; }
+/* первый экран без фото (списки, справочные страницы) */
+.phero--plain .phero__in { min-height: 0; padding-bottom: 64px; }
+.phero--plain .phero__t, .phero--plain .phero__p { max-width: 34em; }
+.phero__lead { margin-top: 24px; max-width: min(28em, 46vw); font-size: var(--fs-lead); line-height: 1.4; }
+.phero__lead + .phero__p { margin-top: 16px; }
+
+/* ---- короткий текстовый блок и текст в нём (колонки 2–3) ---- */
+.sec--tight { padding-block: 64px; }
+.sec--tight .sec__head { padding-bottom: 32px; }
+.prose { grid-column: 2 / 4; padding-inline: var(--col-pad); max-width: 46em; }
+.prose > * + * { margin-top: 16px; }
+.prose b { font-weight: 400; color: var(--fg); }
+.prose p, .prose .dots { color: var(--fg2); }
+.prose a:not(.split):not(.more) { color: var(--navy-700); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.kv--page + .prose, .prose + .kv--page { margin-top: 32px; }
 
 /* ---- подзаголовок блока и низ блока ---- */
 .sec__sub { grid-column: 2 / 4; margin-top: 24px; padding-inline: var(--col-pad); max-width: 40em; color: var(--fg2); }
@@ -59,10 +79,15 @@
 .kv--page .kv__k { font-size: var(--fs-h3); line-height: 1.25; }
 
 .dots li { position: relative; padding-left: 20px; }
+.sec--deep .dots li::before, .sec--color .dots li::before { background: var(--sky-500); }
 .dots li + li { margin-top: 8px; }
 .dots li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--navy-700); }
 .dots b { font-weight: 400; color: var(--fg); }
 .acc__a .dots { color: var(--fg2); }
+/* в ответах главное — значение: название приглушено, значение тёмное */
+.acc__a .kv__k { color: var(--fg2); }
+.acc__a .kv__v { color: var(--fg); }
+.kv a:not(.more):not(.split) { color: var(--navy-700); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* ---- шаги: ячейки по линиям сетки, как «преимущества» на главной ---- */
 .steps { border-top: 1px solid var(--rule); }
@@ -103,6 +128,7 @@
 
 @media (max-width: 1100px) {
   .sec__sub { padding-inline: 0; margin-top: 16px; }
+  .prose { grid-column: 1 / -1; padding-inline: var(--pad); }
   .acc, .kv--page, .lrows { grid-column: 1 / -1; }
   .acc__i > summary, .lrows a { padding-inline: var(--pad); }
   .acc__a { padding-inline: var(--pad); }
@@ -122,9 +148,13 @@
 }
 @media (max-width: 960px) {
   .phero__in { min-height: 0; padding-bottom: 40px; }
-  .phero__t, .phero__p { max-width: 34em; }
+  .phero__t, .phero__p, .phero__lead { max-width: 34em; }
   .phero__act { margin-top: 0; padding-top: 32px; }
-  .phero__bg { position: relative; inset: auto; z-index: 0; height: clamp(180px, 44vw, 340px); -webkit-mask-image: none; mask-image: none; }
+  .phero--dev .phero__bg { margin: 32px var(--pad); padding: 16px; height: clamp(180px, 44vw, 320px); }
+  /* порядок на узком экране: текст, полоса фактов (цена видна сразу), потом фото */
+  .phero { display: flex; flex-direction: column; }
+  .phero__facts { order: 2; }
+  .phero__bg { order: 3; margin-left: 0; z-index: 0; height: clamp(180px, 44vw, 340px); -webkit-mask-image: none; mask-image: none; }
   .phero__facts { grid-template-columns: repeat(2, 1fr); }
   .phero__facts > div, .phero__facts > div:nth-child(n) { padding: 16px var(--col-pad) 24px; border-left: 1px solid var(--line-dark); }
   .phero__facts > div:nth-child(odd) { border-left: 0; padding-left: var(--pad); }
@@ -133,6 +163,7 @@
 }
 @media (max-width: 720px) {
   .phero__in { padding-top: calc(var(--hdr-h) + 16px); }
+  .sec--tight { padding-block: 48px; }
   .phero__t { margin-top: 16px; font-size: 29px; }
   .phero__act { width: 100%; }
   .phero__facts dd { font-size: 18px; }
@@ -152,6 +183,7 @@
 /* ---- таблица цен: название в колонках 2–3, цена в колонке 4; сверху шапка столбцов ---- */
 .kv--price .kv__r { grid-template-columns: calc((100% + var(--col-pad) + var(--pad)) * 2 / 3 - var(--col-pad)) minmax(0, 1fr); align-items: baseline; }
 .kv--price .kv__v { white-space: nowrap; color: var(--fg); }
+.kv--price .kv__r:not(.kv__r--head) .kv__v { font-size: var(--fs-h3); line-height: 1.25; }
 .kv--price .kv__r--head { padding-block: 16px; }
 .kv--price .kv__r--head > * { font-size: var(--fs-tag); line-height: 1.2; letter-spacing: .02em; color: var(--fg2); }
 @media (max-width: 1100px) {

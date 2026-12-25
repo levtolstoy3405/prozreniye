@@ -37,7 +37,7 @@
 .op.is-live .op__stage { display: block; grid-column: 2 / 4; align-self: start; position: sticky; top: calc(var(--hdr-h) + 24px); margin-inline: var(--col-pad); }
 .op.is-live .op__art { max-height: calc(100vh - var(--hdr-h) - 96px); }
 .op.is-live .op__steps { grid-column: 4; grid-template-columns: minmax(0, 1fr); }
-.op.is-live .op__step { justify-content: center; min-height: 46vh; padding: 32px var(--pad) 32px var(--col-pad); border-left: 0; opacity: .35; transition: opacity .35s var(--ease); }
+.op.is-live .op__step { justify-content: center; min-height: 46vh; padding: 32px var(--pad) 32px var(--col-pad); border-left: 0; opacity: .58; transition: opacity .35s var(--ease); }
 .op.is-live .op__step.is-on { opacity: 1; }
 .op.is-live .op__fig { display: none; }
 .op.is-live .step__p { font-size: var(--fs-body); }
@@ -53,3 +53,6 @@
   .op__steps { grid-template-columns: minmax(0, 1fr); }
   .op__step:nth-child(n) { padding: 24px var(--pad) 32px; border-left: 0; }
 }
+
+/* телефон: рисунок шага ниже, чтобы восемь шагов не занимали пять экранов */
+@media (max-width: 720px) { .op__fig { aspect-ratio: 16 / 9; margin-bottom: 16px; } .op__fig svg { height: 96%; } }

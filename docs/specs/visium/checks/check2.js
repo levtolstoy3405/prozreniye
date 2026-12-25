@@ -21,7 +21,8 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); }; const ok =
       const errs = [];
       page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
       page.on('pageerror', (e) => errs.push(String(e)));
-      page.on('requestfailed', (r) => errs.push('не загрузилось: ' + r.url()));
+      // чужие виджеты (карта Яндекса) обрывают свои запросы сами — считаем только файлы сайта
+      page.on('requestfailed', (r) => { if (r.url().startsWith(B)) errs.push('не загрузилось: ' + r.url()); });
       await page.goto(B + pg, { waitUntil: 'networkidle' });
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, 0); });
       await page.evaluate(() => Promise.all([...document.images].filter((i) => i.offsetParent !== null && !i.complete).map((i) => { i.loading = 'eager'; return new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }); })));
@@ -57,8 +58,10 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); }; const ok =
     }));
     s.h1 === 1 ? ok('один заголовок первого уровня') : bad(`${pg}: h1 — ${s.h1}`);
     s.title && !/\{\{/.test(s.title) ? ok(`заголовок вкладки: ${s.title.slice(0, 60)}`) : bad(`${pg}: нет заголовка вкладки`);
-    s.crumbs && s.zapis && s.ftr ? ok('крошки, блок записи и подвал на месте') : bad(`${pg}: крошки ${s.crumbs}, запись ${s.zapis}, подвал ${s.ftr}`);
-    s.cur === 1 ? ok('пункт меню подсвечен') : bad(`${pg}: подсвечено пунктов меню — ${s.cur}`);
+    // на странице записи и в политике общей формы нет по замыслу (там свой блок с id="zapis"); «Цены», «Запись», «Политика» не входят в меню шапки
+    const noForm = ['zapis.html', 'politika.html'].includes(pg), noNav = ['ceny.html', 'zapis.html', 'politika.html'].includes(pg);
+    s.crumbs && (s.zapis || noForm) && s.ftr ? ok('крошки, блок записи и подвал на месте') : bad(`${pg}: крошки ${s.crumbs}, запись ${s.zapis}, подвал ${s.ftr}`);
+    s.cur === (noNav ? 0 : 1) ? ok(noNav ? 'страница вне меню шапки — пункт не подсвечен' : 'пункт меню подсвечен') : bad(`${pg}: подсвечено пунктов меню — ${s.cur}`);
     /(WW|CC|DD|PP)/.test(s.secs) ? bad(`${pg}: два одинаковых фона подряд: ${s.secs}`) : ok(`фоны блоков чередуются: ${s.secs}`);
     s.noLabel ? bad(`${pg}: блоков без заголовка-подписи — ${s.noLabel}`) : ok('у каждого блока есть заголовок');
 
@@ -82,7 +85,7 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); }; const ok =
     let noFocus = [], n = 0;
     for (let i = 0; i < 120; i++) {
       await page.keyboard.press('Tab');
-      const f = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const c = getComputedStyle(e); return { t: (e.textContent || e.getAttribute('aria-label') || e.name || e.tagName).trim().slice(0, 30), vis: (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2) || c.boxShadow !== 'none' }; });
+      const f = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; if (e.tagName === 'IFRAME') return { t: 'IFRAME', vis: true }; /* фокус внутри чужой карты снаружи не виден */ const c = getComputedStyle(e); return { t: (e.textContent || e.getAttribute('aria-label') || e.name || e.tagName).trim().slice(0, 30), vis: (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2) || c.boxShadow !== 'none' }; });
       if (!f) break; n++;
       if (!f.vis) noFocus.push(f.t);
     }

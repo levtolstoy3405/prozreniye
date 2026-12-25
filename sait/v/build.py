@@ -13,11 +13,14 @@ root = pathlib.Path(__file__).parent
 PAGES = {
     'index': ('Глазная клиника «Прозрение» в Махачкале — лазерная коррекция, катаракта, диагностика',
               'Глазная клиника «Прозрение» в Махачкале: диагностика зрения, лазерная коррекция, хирургия катаракты, детская офтальмология. Проспект Имама Шамиля, 18д.', ''),
-    'lazernaya-korrekciya': ('Лазерная коррекция зрения Super LASIK — «Прозрение», Махачкала',
-              'Лазерная коррекция зрения по методике Super LASIK в клинике «Прозрение»: этапы, восстановление, цена 40 000 ₽, частые вопросы', 'uslugi'),
-    'katarakta': ('Хирургия катаракты (факоэмульсификация) — «Прозрение», Махачкала',
-              'Бесшовная хирургия катаракты в клинике «Прозрение»: факоэмульсификация с имплантацией ИОЛ за 10–20 минут, этапы операции, цены на линзы, частые вопросы', 'uslugi'),
 }
+
+# остальные страницы: заголовок вкладки, описание и пункт меню — из первой строки-комментария исходника варианта Z
+# (<!-- заголовок | описание | пункт меню | крошка -->); страница появляется, когда в src/<страница>/ есть блоки
+for z in sorted((root.parent / 'z' / 'src').glob('*.html')):
+    if z.stem != 'index':
+        t, d, nav = [x.strip() for x in re.match(r'<!--(.*?)-->', z.read_text()).group(1).split('|')][:3]
+        PAGES[z.stem] = (t, d, {'about': 'o-klinike'}.get(nav, nav))  # в шапке V пункт «О клинике» назван по имени страницы
 
 def glue(folder, ext, out):
     text = ''.join(f'/* ==== {f.name} ==== */\n{f.read_text().rstrip()}\n\n' for f in sorted((root / folder).glob(f'*.{ext}')))
@@ -37,7 +40,8 @@ def inc(m):
 
 for name, (title, desc, nav) in PAGES.items():
     blocks = sorted((root / 'src' / name).glob('*.html'))
-    assert blocks, f'{name}: нет блоков в src/{name}/'
+    if not blocks:
+        continue
     body = '\n'.join(f'<!-- {b.name} -->\n{b.read_text().strip()}\n' for b in blocks)
     html = P['head'].replace('{{TITLE}}', title).replace('{{DESC}}', desc) + '\n<main id="main">\n' + body + '</main>\n\n' + P['footer']
     html = re.sub(r'\{\{INC:([a-z-]+)\}\}', inc, html)
