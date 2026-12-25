@@ -102,6 +102,8 @@ button, input, select { font: inherit; color: inherit; }
   .sec__head { display: block; padding-inline: var(--pad); padding-bottom: 40px; }
   .sec__head .g-rail, .sec__head .g-main { padding-inline: 0; }
   .sec__head .tag { padding: 0 0 20px; }
+  /* подпись стоит прямо в сетке, без шапки блока: не в четверть ширины, а строкой над содержимым */
+  .grid4:not(.sec__head) > .tag.g-rail { grid-column: 1 / -1; padding: 0 var(--pad) 16px; }
 }
 @media (max-width: 720px) {
   .sec__head { padding-bottom: 32px; }

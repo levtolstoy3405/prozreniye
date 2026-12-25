@@ -103,6 +103,8 @@ button, input, select { font: inherit; color: inherit; }
   .sec__head { display: block; padding-inline: var(--pad); padding-bottom: 40px; }
   .sec__head .g-rail, .sec__head .g-main { padding-inline: 0; }
   .sec__head .tag { padding: 0 0 20px; }
+  /* подпись стоит прямо в сетке, без шапки блока: не в четверть ширины, а строкой над содержимым */
+  .grid4:not(.sec__head) > .tag.g-rail { grid-column: 1 / -1; padding: 0 var(--pad) 16px; }
 }
 @media (max-width: 720px) {
   .sec__head { padding-bottom: 32px; }
@@ -487,7 +489,7 @@ html:not(.js) .zapis__form { display: none; }
 .phero__in { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(480px, 66svh, 620px); padding: calc(var(--hdr-h) + 40px) var(--pad) 48px; }
 /* фото стоит в том же ряду, что и текст, и кончается над полосой фактов — лица и приборы не уходят под неё */
 .phero__bg { grid-area: 1 / 1; margin-left: 50%; position: relative; z-index: -1; background: var(--img) var(--pos, 50% 50%) / cover no-repeat; filter: saturate(.8) contrast(1.04);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36%); mask-image: linear-gradient(90deg, transparent 0, #000 36%); }
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade, 36%)); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade, 36%)); }
 .phero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 15, 28, .55) 0%, rgba(15, 52, 133, .38) 30%); mix-blend-mode: multiply; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-tag); line-height: 1.2; letter-spacing: .02em; color: var(--on-dark-2); }
 .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .55; }
@@ -768,7 +770,6 @@ html:not(.js) .zapis__form { display: none; }
 .doc__ph--txt { display: grid; place-items: center; background: var(--navy-700); color: #fff; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.012em; }
 
 @media (max-width: 1100px) {
-  .intro .tag { padding-bottom: 16px; }
   .say { grid-column: 1 / -1; padding-inline: var(--pad); }
 }
 @media (max-width: 960px) {

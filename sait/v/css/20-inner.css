@@ -7,7 +7,7 @@
 .phero__in { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(480px, 66svh, 620px); padding: calc(var(--hdr-h) + 40px) var(--pad) 48px; }
 /* фото стоит в том же ряду, что и текст, и кончается над полосой фактов — лица и приборы не уходят под неё */
 .phero__bg { grid-area: 1 / 1; margin-left: 50%; position: relative; z-index: -1; background: var(--img) var(--pos, 50% 50%) / cover no-repeat; filter: saturate(.8) contrast(1.04);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36%); mask-image: linear-gradient(90deg, transparent 0, #000 36%); }
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade, 36%)); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade, 36%)); }
 .phero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 15, 28, .55) 0%, rgba(15, 52, 133, .38) 30%); mix-blend-mode: multiply; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-tag); line-height: 1.2; letter-spacing: .02em; color: var(--on-dark-2); }
 .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .55; }
