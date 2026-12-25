@@ -1,0 +1,36 @@
+/* Доводка внутренних страниц. */
+
+/* «Диагностика»: фактов три — делим полосу на три, а не на четыре колонки */
+.phero__facts.phero__facts--3 { grid-template-columns: repeat(3, 1fr); }
+
+/* перечень ячейками без номеров: только текст, поэтому высота по содержимому */
+.dov-cells { grid-column: 1 / -1; }
+.dov-cells.steps > li:nth-child(n) { min-height: 0; padding-bottom: 24px; }
+.dov-cells .step__t { margin-bottom: 0; }
+.dov-cells .step__t::first-letter { text-transform: uppercase; }
+.dov-after { margin-top: 32px; }
+.prose + .dov-cells, .prose + .dov-cols { margin-top: 32px; }
+/* список в две колонки по сетке: 2–3 и 4 */
+.dov-cols { grid-column: 2 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 16px 0; color: var(--fg2); }
+.dov-cols li + li { margin-top: 0; }
+.dov-cols li { margin-inline: var(--col-pad); }
+.dov-cols + .kv--page { margin-top: 32px; }
+.dov-price-tag { grid-column: 1; padding-top: 48px; }
+.dov-price-tag + .kv--page { margin-top: 32px; }
+
+@media (max-width: 1100px) {
+  .dov-cols { grid-column: 1 / -1; padding-inline: var(--pad); }
+  .dov-cols li { margin-inline: 0; }
+  .grid4 > .tag.g-rail.dov-price-tag { padding-top: 32px; }
+  .dov-price-tag + .kv--page { margin-top: 0; }
+}
+@media (max-width: 960px) {
+  .phero__facts.phero__facts--3 { grid-template-columns: repeat(2, 1fr); }
+  .phero__facts--3 > div:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .dov-cols { grid-template-columns: 1fr; gap: 8px; }
+  .dov-cells.steps > li:nth-child(n) { padding-block: 16px; }
+  /* ссылки на врачей: зона нажатия не меньше 40px */
+  .dov-after a[href^="vrach"] { display: inline-block; padding-block: 10px; margin-block: -10px; }
+}

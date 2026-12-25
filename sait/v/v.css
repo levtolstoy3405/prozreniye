@@ -676,6 +676,9 @@ html:not(.js) .zapis__form { display: none; }
   .kv--price .kv__r--head .kv__v { margin-top: 0; }
 }
 
+/* список услуг без шапки блока (заголовок — на первом экране): подпись «рельса» на уровне первой строки */
+@media (min-width: 1101px) { .uslugi .grid4 > .tag.g-rail { padding-top: 28px; } }
+
 /* ==== 21-op.css ==== */
 /* ---- схема операции: рисунок глаза и шаги по сетке ----
    Без JS, на ≤1100 и при reduced-motion — все шаги ячейками, у каждого свой рисунок.
@@ -738,7 +741,8 @@ html:not(.js) .zapis__form { display: none; }
 
 /* ==== 22-vrach.css ==== */
 /* Страницы врачей. Части: .dhero (первый экран врача), .intro (вводный текст с меткой в «рельсе»),
-   .steps--facts (ячейки «год — событие» по сетке), .say (крупная цитата), .doc__ph--txt (ячейка «все врачи»).
+   .steps--facts (ячейки «год — событие» по сетке), .say (крупная цитата),
+   .vrachi--page (карточки на страницах врачей), .vrachi--more («Другие врачи»: три карточки).
    Остальное берётся из 20-inner.css (.vid — текст + фото, .kv--page — строки «год — награда», .prose) и 06-vrachi.css (карточки врачей). */
 
 /* ---- первый экран: текст в колонках 1–2, портрет в колонке 3, цифры в колонке 4 ---- */
@@ -761,16 +765,51 @@ html:not(.js) .zapis__form { display: none; }
 /* ---- ячейки «год — событие»: тот же рисунок, что у шагов, но ниже и без номера ---- */
 .steps--facts > li { min-height: 168px; }
 .steps--facts .step__t { margin-bottom: 8px; font-size: var(--fs-h3); }
+/* неполный ряд: последняя ячейка тянется до края, чтобы не было пустых клеток */
+@media (min-width: 1101px) {
+  .steps--facts > li:last-child:not(:nth-child(4n)) { padding-right: var(--pad); }
+  /* ячейка во всю ширину перекрывает линию «рельса», иначе та режет текст */
+  .steps--facts > li:last-child:nth-child(4n+1) { grid-column: span 4; position: relative; background: var(--paper); }
+  .sec--white .steps--facts > li:last-child:nth-child(4n+1) { background: var(--white); }
+  .steps--facts > li:last-child:nth-child(4n+2) { grid-column: span 3; }
+  .steps--facts > li:last-child:nth-child(4n+3) { grid-column: span 2; }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .steps--facts > li:last-child:nth-child(odd) { grid-column: span 2; padding-right: var(--pad); }
+}
 
 /* ---- крупная цитата ---- */
 .say { grid-column: 2 / -1; padding-inline: var(--col-pad) var(--pad); max-width: 34em; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.25; }
 .say__src { display: block; margin-top: 24px; font-size: var(--fs-small); line-height: 1.4; color: var(--fg2); }
 
-/* ---- ячейка «все врачи» в ряду карточек ---- */
-.doc__ph--txt { display: grid; place-items: center; background: var(--navy-700); color: #fff; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.012em; }
+/* ---- карточки врачей: имена здесь в одну строку, поэтому должность вплотную; ряд держится по низу фото ---- */
+.vrachi--page .vrachi__grid .doc__name { min-height: 0; margin-bottom: 4px; }
+
+/* ---- «Другие врачи»: три карточки — в колонках 2–4, на узком экране три в ряд, на телефоне строками ---- */
+@media (min-width: 1101px) {
+  .vrachi--more .vrachi__grid li:first-child { grid-column: 2; border-left: 1px solid var(--rule); padding-left: var(--col-pad); }
+  .vrachi--more .vrachi__all { padding-left: calc(25% + var(--col-pad)); }
+}
+@media (min-width: 600px) and (max-width: 1100px) {
+  .vrachi--more .vrachi__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vrachi--more .vrachi__grid li:nth-child(n) { border-top: 0; border-left: 1px solid var(--rule); padding-inline: var(--col-pad); }
+  .vrachi--more .vrachi__grid li:first-child { border-left: 0; padding-left: var(--pad); }
+  .vrachi--more .vrachi__grid li:last-child { padding-right: var(--pad); }
+  .vrachi--more .doc__ph { aspect-ratio: auto; height: calc((100vw / 3 - var(--pad) - var(--col-pad)) * 1.25); }
+}
+@media (max-width: 599px) {
+  .vrachi--more .vrachi__grid { grid-template-columns: minmax(0, 1fr); }
+  .vrachi--more .vrachi__grid li:nth-child(n) { border-left: 0; padding: 16px var(--pad); }
+  .vrachi--more .vrachi__grid li:nth-child(n+2) { border-top: 1px solid var(--rule); }
+  .vrachi--more .doc { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 1fr 1fr; column-gap: 16px; }
+  .vrachi--more .doc__ph { grid-row: span 2; margin-bottom: 0; }
+  .vrachi--more .doc__name { align-self: end; }
+  .vrachi--more .doc__meta { align-self: start; }
+}
 
 @media (max-width: 1100px) {
   .say { grid-column: 1 / -1; padding-inline: var(--pad); }
+  .steps--facts > li:nth-child(n) { min-height: 0; }
 }
 @media (max-width: 960px) {
   .dhero__in { grid-template-columns: repeat(2, 1fr); }
@@ -782,10 +821,15 @@ html:not(.js) .zapis__form { display: none; }
 @media (max-width: 720px) {
   .dhero__in { padding-top: calc(var(--hdr-h) + 16px); }
   .dhero__t { font-size: 29px; }
-  .dhero__act { width: 100%; }
   .dhero__stats li { padding-block: 16px; }
   .dhero__stats b { font-size: 26px; }
-  .steps--facts > li, .steps--facts > li:nth-child(n) { min-height: 0; }
+  /* телефон: имя → портрет с цифрами → текст и кнопки, чтобы лицо было на первом экране */
+  .dhero__in { grid-template-columns: 3fr 2fr; align-content: start; }
+  .dhero__txt { display: contents; }
+  .dhero__txt > * { grid-column: 1 / -1; justify-self: start; margin-inline: var(--pad); }
+  .dhero__ph, .dhero__stats { order: 1; margin-top: 24px; }
+  .dhero__p, .dhero__act { order: 2; }
+  .dhero__act { justify-self: stretch; width: auto; padding-bottom: 40px; }
 }
 
 /* текст рядом с фото (.vid__txt) на страницах врачей: абзацы, список, строка-итог */
@@ -804,9 +848,12 @@ html:not(.js) .zapis__form { display: none; }
 .okl-nums li + li { margin-top: 32px; }
 .okl-nums b { display: block; margin-bottom: 8px; font-size: var(--fs-h2); line-height: 1.1; font-weight: 400; letter-spacing: -.012em; color: var(--fg); }
 .okl-feat { margin-top: 64px; }
-.okl-feat > li { min-height: 128px; }
+/* у преимуществ только заголовок — ячейка по высоте текста */
+.okl-feat.steps > li:nth-child(n) { min-height: 0; padding-bottom: 24px; }
+.okl-feat .step__t { margin-bottom: 0; }
 
 .okl-treat .step__t a { text-decoration: underline 1px; text-underline-offset: 5px; }
+.okl-treat .step__t a { display: inline-block; padding-block: 10px; margin-block: -10px; }
 /* пять направлений и ячейка с кнопками: кнопки занимают остаток второго ряда */
 .okl-treat .steps > .steps__cta { grid-column: span 3; padding-right: var(--pad); gap: 8px; }
 .okl-links { display: flex; flex-wrap: wrap; column-gap: 32px; }
@@ -838,7 +885,6 @@ html:not(.js) .zapis__form { display: none; }
   .okl-nums { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; padding-inline: var(--pad); }
   .okl-nums li, .okl-nums li + li { margin: 0; padding: 24px 0 0; }
   .okl-feat { margin-top: 48px; }
-  .okl-feat.steps > li:nth-child(n) { min-height: 0; }
   .okl-treat .steps > .steps__cta { grid-column: auto; }
   .okl-eq { grid-template-columns: repeat(2, 1fr); }
   .okl-eq > li:nth-child(n) { padding: 16px var(--col-pad) 32px; border-left: 1px solid var(--rule); }
@@ -855,12 +901,13 @@ html:not(.js) .zapis__form { display: none; }
   .okl-eq { grid-template-columns: 1fr; }
   .okl-eq--top > li:first-child { grid-column: auto; }
   .okl-eq > li:nth-child(n) { padding: 16px var(--pad) 24px; border-left: 0; }
-  .okl-scans { grid-template-columns: 1fr; }
+  .okl-scans { gap: 8px; }
 }
 
 /* ==== 31-ceny.css ==== */
 /* «Цены»: переходы по разделам, примечание в строке прайса, оговорка под таблицами. */
-.cn-nav { display: flex; flex-wrap: wrap; column-gap: 32px; }
+.cn-nav { display: flex; flex-wrap: wrap; column-gap: 32px; margin-top: 16px; }
+.acc__a .kv--price .kv__r:not(.kv__r--head) > * { font-size: var(--fs-lead); line-height: 1.35; color: var(--fg); }
 .cn-note { display: block; margin-top: 4px; font-size: var(--fs-tag); line-height: 1.4; color: var(--fg2); }
 .cn-legal { grid-column: 2 / -1; margin-top: 24px; padding-inline: var(--col-pad) var(--pad); font-size: var(--fs-small); color: var(--fg2); }
 /* якорь стоит внутри раскрывающейся строки (так браузер открывает её сам); отступ оставляет название раздела под шапкой видимым */
@@ -871,23 +918,31 @@ h2.sr { font-weight: 400; }
 
 /* ==== 32-kontakty.css ==== */
 /* Контакты: строки связи, карта в колонках 2–4, документы строками */
-.kont .tag { padding-top: 28px; }
 .kont a, .zp-hero .phero__p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .kont a { display: inline-block; padding-block: 10px; margin-block: -10px; color: var(--navy-700); }
 .kont .kv__r { align-items: baseline; }
 .kv__v.kont__soc { display: flex; flex-wrap: wrap; gap: 8px 32px; }
 .karta__col { grid-column: 2 / -1; padding-inline: var(--col-pad) var(--pad); }
 .karta__map { height: 520px; margin-bottom: 8px; border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
-.karta__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* схема проезда: свой рисунок района (partials/karta.html, делает docs/specs/visium/karta/make.py), клиника — в центре */
+.karta__map { position: relative; background: #EEF2F7; }
+.kmap { position: absolute; left: 50%; top: 50%; width: max(100%, 900px); aspect-ratio: 1100 / 700; transform: translate(-50%, -50%); }
+.karta__pin { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 8px; transform: translate(-50%, calc(-100% + 10px)); }
+.karta__dot { width: 20px; height: 20px; border: 4px solid var(--white); border-radius: var(--r); background: var(--navy-700); box-shadow: 0 0 0 1px var(--navy-700); }
+.karta__name { padding: 8px 16px; border-radius: var(--r); background: var(--navy-700); color: var(--white); font-size: var(--fs-body); line-height: 1.25; text-align: center; white-space: nowrap; }
+.karta__name small { display: block; margin-top: 4px; font-size: var(--fs-tag); letter-spacing: .02em; color: var(--on-dark-2); }
+.karta__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 32px; }
+.karta__osm { padding-block: 12px; font-size: var(--fs-tag); letter-spacing: .02em; color: var(--muted); }
+.karta__osm:hover { color: var(--ink); }
 .lawc a.kv__r { transition: background-color .16s ease; }
 .lawc a.kv__r:hover, .lawc a.kv__r:focus-visible { background: var(--sky-100); }
 .lawc a.kv__r:focus-visible { outline-color: var(--navy-700); outline-offset: -2px; box-shadow: none; }
 @media (max-width: 1100px) {
-  .kont .tag, .karta .tag { grid-column: 1 / -1; padding: 0 var(--pad) 16px; }
+  .karta .tag { grid-column: 1 / -1; padding: 0 var(--pad) 16px; }
   .karta__col { grid-column: 1 / -1; padding-inline: var(--pad); }
 }
 @media (max-width: 720px) { .karta__map { height: 360px; } }
-.kont > .sr, .karta > .sr { font-weight: 400; }
+.karta > .sr { font-weight: 400; }
 /* строка-ссылка: подчёркнуто только название, не вся строка (общее правило .kv a подчёркивает всё) */
 .lawc .kv a.kv__r:not(.more) { color: var(--ink); text-decoration: none; }
 .lawc a .kv__k { text-decoration: underline 1px; text-underline-offset: 5px; }
@@ -896,25 +951,41 @@ h2.sr { font-weight: 400; }
 /* ==== 33-zapis-page.css ==== */
 /* Запись: услуги строками от линии «рельса», слева квадрат с точкой вместо кружка радио */
 .zp-hero .phero__p a { color: #fff; }
+/* плотнее общих отступов блока: кнопка отправки должна попадать на первый экран */
+.zp-hero .phero__in { padding-bottom: 32px; }
+.sec.zp { padding-top: 48px; }
+.zp .sec__head { padding-bottom: 24px; }
 .zp__list { grid-column: 2 / -1; border-top: 1px solid var(--rule); }
-.zp__row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 24px; align-items: center; min-height: 76px; padding: 16px var(--pad) 16px var(--col-pad); border-bottom: 1px solid var(--rule); font-size: var(--fs-h3); line-height: 1.25; cursor: pointer; transition: background-color .16s ease; }
+.zp__row { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 56px; padding: 8px var(--pad) 8px var(--col-pad); border-bottom: 1px solid var(--rule); font-size: var(--fs-lead); line-height: 1.25; cursor: pointer; transition: background-color .16s ease; }
 .zp__row:hover, .zp__row:has(input:checked) { background: var(--sky-100); }
-.zp__row input { appearance: none; width: 44px; height: 44px; margin: 0; border: 1px solid var(--line); border-radius: var(--r); background: radial-gradient(circle, var(--ink) 3px, transparent 3.5px) var(--white); cursor: pointer; }
+.zp__row input { appearance: none; width: 32px; height: 32px; margin: 0; border: 1px solid var(--line); border-radius: var(--r); background: radial-gradient(circle, var(--ink) 3px, transparent 3.5px) var(--white); cursor: pointer; }
 .zp__row input:checked { border-color: var(--navy-700); background: radial-gradient(circle, var(--white) 5px, transparent 5.5px) var(--navy-700); }
-.zp__send { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 32px var(--pad) 0 var(--col-pad); }
+.zp__send { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 16px var(--pad) 0 var(--col-pad); }
 .zp__note { max-width: 34em; font-size: var(--fs-small); color: var(--fg2); }
+/* доли 1:2 — разделитель колонок ложится на среднюю линию сетки страницы */
+@media (min-width: 1101px) {
+  .zp__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .zp__row:nth-child(even) { border-left: 1px solid var(--rule); }
+}
 @media (max-width: 1100px) {
   .zp__list, .zp__send { grid-column: 1 / -1; }
   .zp__row, .zp__send { padding-inline: var(--pad); }
 }
 @media (max-width: 720px) {
-  .zp__row { gap: 16px; min-height: 68px; padding-block: 12px; }
+  .zp-hero .phero__in { padding-bottom: 24px; }
+  .zp-hero .phero__p { margin-top: 16px; }
+  .sec.zp { padding-top: 32px; }
+  .zp .sec__head { padding-bottom: 16px; }
+  .zp .sec__head .tag { padding-bottom: 8px; }
+  .zp__row { min-height: 48px; padding-block: 4px; }
 }
 .zp-hero .phero__p a { white-space: nowrap; }
 
 /* ==== 34-politika.css ==== */
 /* Политика: длинный текст в колонках 2–3, оглавление строками */
 .pol .tag { padding-top: 14px; }
+/* юридический текст читают целиком — основным цветом, не второстепенным */
+.pol .prose p, .pol .prose .dots { color: var(--fg); }
 .pol__toc { border-top: 1px solid var(--rule); }
 .pol__toc li { border-bottom: 1px solid var(--rule); }
 .pol .prose .pol__toc a { display: block; padding-block: 12px; color: var(--ink); text-decoration-color: transparent; }
@@ -931,4 +1002,42 @@ h2.sr { font-weight: 400; }
 .pol-cta__act { flex-direction: column; align-items: flex-start; }
 .pol > .sr { font-weight: 400; }
 @media (max-width: 720px) { .pol-cta__act { align-items: stretch; } .pol-cta__act .more { align-self: flex-start; } }
+
+/* ==== 35-dovodka.css ==== */
+/* Доводка внутренних страниц. */
+
+/* «Диагностика»: фактов три — делим полосу на три, а не на четыре колонки */
+.phero__facts.phero__facts--3 { grid-template-columns: repeat(3, 1fr); }
+
+/* перечень ячейками без номеров: только текст, поэтому высота по содержимому */
+.dov-cells { grid-column: 1 / -1; }
+.dov-cells.steps > li:nth-child(n) { min-height: 0; padding-bottom: 24px; }
+.dov-cells .step__t { margin-bottom: 0; }
+.dov-cells .step__t::first-letter { text-transform: uppercase; }
+.dov-after { margin-top: 32px; }
+.prose + .dov-cells, .prose + .dov-cols { margin-top: 32px; }
+/* список в две колонки по сетке: 2–3 и 4 */
+.dov-cols { grid-column: 2 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 16px 0; color: var(--fg2); }
+.dov-cols li + li { margin-top: 0; }
+.dov-cols li { margin-inline: var(--col-pad); }
+.dov-cols + .kv--page { margin-top: 32px; }
+.dov-price-tag { grid-column: 1; padding-top: 48px; }
+.dov-price-tag + .kv--page { margin-top: 32px; }
+
+@media (max-width: 1100px) {
+  .dov-cols { grid-column: 1 / -1; padding-inline: var(--pad); }
+  .dov-cols li { margin-inline: 0; }
+  .grid4 > .tag.g-rail.dov-price-tag { padding-top: 32px; }
+  .dov-price-tag + .kv--page { margin-top: 0; }
+}
+@media (max-width: 960px) {
+  .phero__facts.phero__facts--3 { grid-template-columns: repeat(2, 1fr); }
+  .phero__facts--3 > div:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .dov-cols { grid-template-columns: 1fr; gap: 8px; }
+  .dov-cells.steps > li:nth-child(n) { padding-block: 16px; }
+  /* ссылки на врачей: зона нажатия не меньше 40px */
+  .dov-after a[href^="vrach"] { display: inline-block; padding-block: 10px; margin-block: -10px; }
+}
 

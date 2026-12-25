@@ -1,5 +1,7 @@
 /* Политика: длинный текст в колонках 2–3, оглавление строками */
 .pol .tag { padding-top: 14px; }
+/* юридический текст читают целиком — основным цветом, не второстепенным */
+.pol .prose p, .pol .prose .dots { color: var(--fg); }
 .pol__toc { border-top: 1px solid var(--rule); }
 .pol__toc li { border-bottom: 1px solid var(--rule); }
 .pol .prose .pol__toc a { display: block; padding-block: 12px; color: var(--ink); text-decoration-color: transparent; }

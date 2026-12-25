@@ -66,3 +66,19 @@
   фоны блоков чередуются); текст совпадает с вариантом Z; снимки 375 и 1440 просмотрены.
 - **Не входит:** настоящая отправка формы, новые фото, изменение текстов клиники.
 
+## Фото не из клиники (решение владельца 25.12.2026: «нет оригинальных — найти в интернете хорошего качества»)
+Иллюстративные снимки, все — общественное достояние или CC0 (можно использовать без оплаты и подписи), взяты с Wikimedia Commons
+в ширине 1920 px. На страницах стоят как фон первого экрана (`aria-hidden`), людей на них клиника своими сотрудниками не называет.
+| Файл | Где | Автор | Лицензия | Источник |
+|---|---|---|---|---|
+| `img/ph-krosslinking.jpg` | «Кросслинкинг»: глаз пациента у щелевой лампы | U.S. Air Force photo/Staff Sgt. Christopher Boitz | Public domain | https://commons.wikimedia.org/wiki/File:Eielson_eye_exam.JPG |
+| `img/ph-vtorichnaya.jpg` | «Вторичная катаракта»: врач осматривает пожилую пациентку | NIH Image Gallery from Bethesda, Maryland, USA | Public domain | https://commons.wikimedia.org/wiki/File:Eye_exam_(27373487700).jpg |
+| `img/ph-iol.jpg` | «Имплантация ИОЛ»: хирург за операционным микроскопом | Reese Brown | Public domain | https://commons.wikimedia.org/wiki/File:Belvoir_Hospital_makes_history_in_eye_surgery_02.jpg |
+| `img/ph-uslugi.jpg` | «Услуги»: пациент у щелевой лампы | U.S. Air Force photo/Staff Sgt. Darlene Seltmann | Public domain | https://commons.wikimedia.org/wiki/File:Luke_AFB_eye_exam.jpg |
+| `img/ph-presbiopiya.jpg` | «Пресбиопия»: очки на странице книги | James Sutton jamessutton_photography | CC0 | https://commons.wikimedia.org/wiki/File:Reading_Glasses_(Unsplash).jpg |
+| `img/eye-hero.jpg`, `eye-hero-2x.jpg` | главная: глаз на первом экране (владелец 25.12: оставить) | Unsplash | Unsplash License | photo-1517920366573-9d35a519b7c2 |
+
+Схема проезда на «Контактах» — свой рисунок по данным OpenStreetMap (© участники OpenStreetMap, ODbL; подпись со ссылкой стоит под схемой):
+`docs/specs/visium/karta/make.py` + `osm.json` → `sait/v/partials/karta.html`. Виджет Яндекс Карт убран (показывал чужую рекламу),
+ссылка «Открыть в Яндекс Картах» осталась.
+

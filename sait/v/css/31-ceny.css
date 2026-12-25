@@ -1,5 +1,6 @@
 /* «Цены»: переходы по разделам, примечание в строке прайса, оговорка под таблицами. */
-.cn-nav { display: flex; flex-wrap: wrap; column-gap: 32px; }
+.cn-nav { display: flex; flex-wrap: wrap; column-gap: 32px; margin-top: 16px; }
+.acc__a .kv--price .kv__r:not(.kv__r--head) > * { font-size: var(--fs-lead); line-height: 1.35; color: var(--fg); }
 .cn-note { display: block; margin-top: 4px; font-size: var(--fs-tag); line-height: 1.4; color: var(--fg2); }
 .cn-legal { grid-column: 2 / -1; margin-top: 24px; padding-inline: var(--col-pad) var(--pad); font-size: var(--fs-small); color: var(--fg2); }
 /* якорь стоит внутри раскрывающейся строки (так браузер открывает её сам); отступ оставляет название раздела под шапкой видимым */

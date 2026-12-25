@@ -1,5 +1,6 @@
 /* Страницы врачей. Части: .dhero (первый экран врача), .intro (вводный текст с меткой в «рельсе»),
-   .steps--facts (ячейки «год — событие» по сетке), .say (крупная цитата), .doc__ph--txt (ячейка «все врачи»).
+   .steps--facts (ячейки «год — событие» по сетке), .say (крупная цитата),
+   .vrachi--page (карточки на страницах врачей), .vrachi--more («Другие врачи»: три карточки).
    Остальное берётся из 20-inner.css (.vid — текст + фото, .kv--page — строки «год — награда», .prose) и 06-vrachi.css (карточки врачей). */
 
 /* ---- первый экран: текст в колонках 1–2, портрет в колонке 3, цифры в колонке 4 ---- */
@@ -22,16 +23,51 @@
 /* ---- ячейки «год — событие»: тот же рисунок, что у шагов, но ниже и без номера ---- */
 .steps--facts > li { min-height: 168px; }
 .steps--facts .step__t { margin-bottom: 8px; font-size: var(--fs-h3); }
+/* неполный ряд: последняя ячейка тянется до края, чтобы не было пустых клеток */
+@media (min-width: 1101px) {
+  .steps--facts > li:last-child:not(:nth-child(4n)) { padding-right: var(--pad); }
+  /* ячейка во всю ширину перекрывает линию «рельса», иначе та режет текст */
+  .steps--facts > li:last-child:nth-child(4n+1) { grid-column: span 4; position: relative; background: var(--paper); }
+  .sec--white .steps--facts > li:last-child:nth-child(4n+1) { background: var(--white); }
+  .steps--facts > li:last-child:nth-child(4n+2) { grid-column: span 3; }
+  .steps--facts > li:last-child:nth-child(4n+3) { grid-column: span 2; }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .steps--facts > li:last-child:nth-child(odd) { grid-column: span 2; padding-right: var(--pad); }
+}
 
 /* ---- крупная цитата ---- */
 .say { grid-column: 2 / -1; padding-inline: var(--col-pad) var(--pad); max-width: 34em; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.25; }
 .say__src { display: block; margin-top: 24px; font-size: var(--fs-small); line-height: 1.4; color: var(--fg2); }
 
-/* ---- ячейка «все врачи» в ряду карточек ---- */
-.doc__ph--txt { display: grid; place-items: center; background: var(--navy-700); color: #fff; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.012em; }
+/* ---- карточки врачей: имена здесь в одну строку, поэтому должность вплотную; ряд держится по низу фото ---- */
+.vrachi--page .vrachi__grid .doc__name { min-height: 0; margin-bottom: 4px; }
+
+/* ---- «Другие врачи»: три карточки — в колонках 2–4, на узком экране три в ряд, на телефоне строками ---- */
+@media (min-width: 1101px) {
+  .vrachi--more .vrachi__grid li:first-child { grid-column: 2; border-left: 1px solid var(--rule); padding-left: var(--col-pad); }
+  .vrachi--more .vrachi__all { padding-left: calc(25% + var(--col-pad)); }
+}
+@media (min-width: 600px) and (max-width: 1100px) {
+  .vrachi--more .vrachi__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vrachi--more .vrachi__grid li:nth-child(n) { border-top: 0; border-left: 1px solid var(--rule); padding-inline: var(--col-pad); }
+  .vrachi--more .vrachi__grid li:first-child { border-left: 0; padding-left: var(--pad); }
+  .vrachi--more .vrachi__grid li:last-child { padding-right: var(--pad); }
+  .vrachi--more .doc__ph { aspect-ratio: auto; height: calc((100vw / 3 - var(--pad) - var(--col-pad)) * 1.25); }
+}
+@media (max-width: 599px) {
+  .vrachi--more .vrachi__grid { grid-template-columns: minmax(0, 1fr); }
+  .vrachi--more .vrachi__grid li:nth-child(n) { border-left: 0; padding: 16px var(--pad); }
+  .vrachi--more .vrachi__grid li:nth-child(n+2) { border-top: 1px solid var(--rule); }
+  .vrachi--more .doc { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 1fr 1fr; column-gap: 16px; }
+  .vrachi--more .doc__ph { grid-row: span 2; margin-bottom: 0; }
+  .vrachi--more .doc__name { align-self: end; }
+  .vrachi--more .doc__meta { align-self: start; }
+}
 
 @media (max-width: 1100px) {
   .say { grid-column: 1 / -1; padding-inline: var(--pad); }
+  .steps--facts > li:nth-child(n) { min-height: 0; }
 }
 @media (max-width: 960px) {
   .dhero__in { grid-template-columns: repeat(2, 1fr); }
@@ -43,10 +79,15 @@
 @media (max-width: 720px) {
   .dhero__in { padding-top: calc(var(--hdr-h) + 16px); }
   .dhero__t { font-size: 29px; }
-  .dhero__act { width: 100%; }
   .dhero__stats li { padding-block: 16px; }
   .dhero__stats b { font-size: 26px; }
-  .steps--facts > li, .steps--facts > li:nth-child(n) { min-height: 0; }
+  /* телефон: имя → портрет с цифрами → текст и кнопки, чтобы лицо было на первом экране */
+  .dhero__in { grid-template-columns: 3fr 2fr; align-content: start; }
+  .dhero__txt { display: contents; }
+  .dhero__txt > * { grid-column: 1 / -1; justify-self: start; margin-inline: var(--pad); }
+  .dhero__ph, .dhero__stats { order: 1; margin-top: 24px; }
+  .dhero__p, .dhero__act { order: 2; }
+  .dhero__act { justify-self: stretch; width: auto; padding-bottom: 40px; }
 }
 
 /* текст рядом с фото (.vid__txt) на страницах врачей: абзацы, список, строка-итог */

@@ -193,3 +193,6 @@
   .kv--price .kv__r--head { display: flex; justify-content: space-between; gap: 16px; }
   .kv--price .kv__r--head .kv__v { margin-top: 0; }
 }
+
+/* список услуг без шапки блока (заголовок — на первом экране): подпись «рельса» на уровне первой строки */
+@media (min-width: 1101px) { .uslugi .grid4 > .tag.g-rail { padding-top: 28px; } }
