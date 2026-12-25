@@ -1,0 +1,109 @@
+/* Вариант «V» (по образцу Visium), цвет B «Фирменный» — выбор владельца 25.12.2026.
+   Система: сетка из 4 равных колонок во всю ширину, слева «рельс» с меткой в скобках, один шрифт без жирного,
+   почти прямые углы, составная кнопка (надпись + квадрат с точкой), три поверхности: тёмная, цветная, светлая. */
+:root {
+  /* цвет */
+  --deep: #0A1424;            /* самый тёмный: тени фото, блок врачей, подвал */
+  --navy-900: #082569;
+  --navy-800: #0B2A70;        /* ховер тёмной кнопки */
+  --navy-700: #0F3485;        /* фирменный тёмно-синий: кнопка на светлом, ссылки */
+  --navy-600: #1C45A0;
+  --glow: #4F86DA;            /* световое пятно цветного блока */
+  --sky-500: #5FB1E3;         /* фирменный голубой: кнопка на тёмном (текст navy-900 — 6:1) */
+  --sky-400: #7CC1EA;         /* её ховер */
+  --sky-100: #E3F2FB;         /* подсветка строки на светлом */
+  --paper: #F3F5F8;           /* светлый фон с холодным подтоном */
+  --white: #fff;
+  --ink: #101B30;             /* текст на светлом */
+  --muted: #55627A;           /* второстепенный текст на светлом (6:1) */
+  --line: #D3DAE6;            /* волосяные линии на светлом */
+  --line-dark: rgba(255, 255, 255, .26);
+  --on-dark-2: rgba(255, 255, 255, .76);
+  --err: #A3243B;
+
+  /* поверхность по умолчанию — светлая; блоки .sec--color и .sec--deep переопределяют */
+  --fg: var(--ink); --fg2: var(--muted); --rule: var(--line);
+
+  /* шрифт */
+  --font: "Jost", Arial, sans-serif;
+  --fs-h1: clamp(30px, 3.3vw, 48px);
+  --fs-h2: clamp(28px, 3.2vw, 46px);
+  --fs-h3: 22px;
+  --fs-lead: 19px;
+  --fs-body: 16px;
+  --fs-small: 15px;
+  --fs-tag: 13px;
+
+  /* отступы: 4 · 8 · 16 · 24 · 32 · 48 · 64 (+96, 128 между блоками) */
+  --pad: 32px;                /* поля страницы и первой колонки */
+  --col-pad: 16px;            /* отступ содержимого от линии колонки */
+  --sec-top: 128px; --sec-bot: 96px;
+  --r: 3px;
+  --hdr-h: 76px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (max-width: 1100px) { :root { --pad: 24px; --sec-top: 96px; --sec-bot: 80px; } }
+@media (max-width: 720px) { :root { --pad: 16px; --sec-top: 72px; --sec-bot: 64px; --fs-h3: 20px; --fs-lead: 18px; --hdr-h: 64px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-h) + 8px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; font: 400 var(--fs-body)/1.5 var(--font); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--navy-700); border-radius: var(--r); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -64px; z-index: 100; padding: 12px 16px; background: var(--white); color: var(--ink); border-radius: var(--r); }
+.skip:focus { top: 16px; }
+
+/* сетка: 4 колонки во всю ширину; первая колонка — «рельс» */
+.shell { padding-inline: var(--pad); }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+.g-rail { grid-column: 1; padding-left: var(--pad); padding-right: var(--col-pad); }
+.g-main { grid-column: 2 / -1; padding-left: var(--col-pad); padding-right: var(--pad); }
+
+/* блок */
+.sec { position: relative; padding-block: var(--sec-top) var(--sec-bot); color: var(--fg); }
+.sec--white { background: var(--white); }
+.sec--deep { --fg: #fff; --fg2: var(--on-dark-2); --rule: var(--line-dark); background: var(--deep); }
+.sec--color { --fg: #fff; --fg2: var(--on-dark-2); --rule: var(--line-dark); background:
+  radial-gradient(52% 95% at 9% 92%, color-mix(in srgb, var(--glow) 62%, transparent) 0%, transparent 62%),
+  radial-gradient(40% 70% at 96% 100%, color-mix(in srgb, var(--glow) 26%, transparent) 0%, transparent 70%),
+  linear-gradient(102deg, var(--navy-600) 0%, var(--navy-800) 58%, var(--navy-700) 100%); }
+/* линия сетки между рельсом и содержимым, идёт на всю высоту блока */
+.sec--rail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 25%; width: 1px; background: var(--rule); pointer-events: none; }
+.sec__head { align-items: start; padding-bottom: 48px; }
+.tag { font-size: var(--fs-tag); line-height: 1.2; letter-spacing: .02em; color: var(--fg2); }
+.sec__head .tag { padding-top: 14px; }
+.h2 { font-size: var(--fs-h2); line-height: 1.1; font-weight: 400; letter-spacing: -.012em; text-wrap: balance; max-width: 17em; }
+
+/* составная кнопка: надпись + квадрат с точкой. По умолчанию — для тёмного и цветного фона */
+.split { display: inline-flex; gap: 3px; border: 0; padding: 0; background: none; cursor: pointer; --b: var(--sky-500); --bh: var(--sky-400); --bt: var(--navy-900); }
+.split--dark { --b: var(--navy-700); --bh: var(--navy-800); --bt: #fff; }   /* для светлого фона */
+.split__t, .split__d { height: 52px; background: var(--b); color: var(--bt); border-radius: var(--r); transition: background-color .16s ease; }
+.split__t { display: inline-flex; align-items: center; padding: 0 40px; font-size: var(--fs-small); white-space: nowrap; }
+.split__d { flex: none; width: 52px; display: grid; place-items: center; }
+.split__d::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .2s var(--ease); }
+.split:hover .split__t, .split:hover .split__d { background: var(--bh); }
+.split:hover .split__d::before { transform: scale(1.7); }
+.split:active { transform: translateY(1px); }
+
+/* текстовая ссылка «дальше» */
+.more { display: inline-block; padding-block: 12px; font-size: var(--fs-small); color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color .16s ease; }
+.more:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 1100px) {
+  .sec--rail::before { display: none; }
+  .sec__head { display: block; padding-inline: var(--pad); padding-bottom: 40px; }
+  .sec__head .g-rail, .sec__head .g-main { padding-inline: 0; }
+  .sec__head .tag { padding: 0 0 20px; }
+}
+@media (max-width: 720px) {
+  .sec__head { padding-bottom: 32px; }
+  .split--wide { display: flex; }
+  .split--wide .split__t { flex: 1; justify-content: center; padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
