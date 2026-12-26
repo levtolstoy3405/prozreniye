@@ -289,7 +289,6 @@ html.is-menu .hdr__btn { display: none; }
 .usl__name { grid-area: name; font-size: var(--fs-h3); line-height: 1.25; }
 .usl__desc { grid-area: desc; margin-top: 8px; padding-right: var(--col-pad); font-size: var(--fs-small); color: var(--fg2); }
 .usl__price { grid-area: price; white-space: nowrap; }
-.usl__price--no { color: var(--fg2); }
 .usl__dot { grid-area: dot; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: var(--r); transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
 .usl__dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .2s var(--ease); }
 .usl__row:hover .usl__dot, .usl__row:focus-visible .usl__dot { background: var(--navy-700); border-color: var(--navy-700); color: var(--white); }
