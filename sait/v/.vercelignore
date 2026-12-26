@@ -1,0 +1,12 @@
+src
+partials
+css
+js
+build.py
+_primerka.html
+live-*.png
+*.md
+.DS_Store
+.env
+.env.*
+.vercel
